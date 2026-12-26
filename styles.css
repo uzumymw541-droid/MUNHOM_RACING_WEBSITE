@@ -155,7 +155,6 @@ main>section{max-width:1040px;margin-inline:auto;padding:2.5rem clamp(1.1rem,5vw
 .more>summary{list-style:none;text-align:center;padding:.65rem 0 .1rem;font-size:.92rem;color:var(--gold)}.more>summary::-webkit-details-marker{display:none}
 .more[open]>summary{margin-bottom:.5rem}.more ul{text-align:left}
 .sw-card .suite-price,.sw-card .soon-badge,.ask{margin-top:.3rem}
-.trial .btn{animation:none}.trial .suite-actions .btn::before,.trial .suite-actions .btn::after{content:none}
 .product-filters{max-width:1040px;flex-wrap:nowrap;overflow-x:auto;padding:.6rem clamp(1.1rem,5vw,2.5rem)}
 .filter-btn{font-size:.8rem;padding:.35rem .75rem;white-space:nowrap}
 @media(max-width:700px){
