@@ -163,3 +163,5 @@ header{padding:.35rem 4vw}.brand{font-size:.95rem}#lang{font-size:.8rem;padding:
 nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:1rem}nav a{font-size:.85rem}
 h2{font-size:1.25rem}.hero h1{font-size:1.9rem}section{scroll-margin-top:4.5rem}html{scroll-padding-top:5rem}
 }
+.sw-img.cutout,.sw-img.cutout img{background:transparent}
+.sw-img.cutout img{padding:.3rem}
