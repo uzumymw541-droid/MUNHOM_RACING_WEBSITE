@@ -164,3 +164,13 @@ h2{font-size:1.25rem}.hero h1{font-size:1.9rem}section{scroll-margin-top:4.5rem}
 }
 .sw-img.cutout,.sw-img.cutout img{background:transparent}
 .sw-img.cutout img{padding:.3rem}
+
+/* product catalogue popup + featured product */
+.catalog-open{font-size:1.05rem;padding:.8rem 1.6rem;border-radius:999px}
+.catalog{width:min(96vw,1040px);max-height:92dvh;overflow:auto;background:var(--bg);padding:1rem}.catalog>h3{margin:.3rem 3rem .3rem;font-size:1.2rem}
+.catalog .product-filters{padding:.5rem 0 1rem}.pick{color:#b8aaa5;padding:2rem 0}
+.catalog .cards .hidden,.catalog article[hidden]{display:none!important}
+.catalog .cards{text-align:left}
+.feat-product{border:2px solid var(--gold)}.feat-product>.zoom img{width:100%;height:13rem;object-fit:contain}.feat-product h3{font-size:1.05rem}
+.feat-product .glow{margin-top:.3rem}.feat-product .glow .price{font-size:1.2rem}.feat-product .glow .btn{display:block;width:100%;margin:.4rem 0 0;padding:.55rem .3rem;font-size:.9rem}
+.feat-product .tag{margin:.4rem 0;font-size:.78rem;padding:.2rem .35rem}

@@ -40,10 +40,11 @@ requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
 
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();$("#"+b.dataset.open).showModal()}));
 
-// Product category filters (software, packages and products)
-(()=>{const buttons=[...document.querySelectorAll('[data-filter]')],zones=[...document.querySelectorAll('[data-zone]')];
-buttons.forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;buttons.forEach(b=>{const on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
-zones.forEach(z=>{let shown=0;z.querySelectorAll('article[data-category]').forEach(a=>{a.hidden=f!=='all'&&!a.dataset.category.split(' ').includes(f);if(!a.hidden)shown++});z.hidden=!shown})}))})();
+// Product catalogue: products appear only after a category is chosen
+(()=>{const box=$('#catalog'),buttons=[...box.querySelectorAll('[data-filter]')],items=[...box.querySelectorAll('article[data-category]')],pick=box.querySelector('.pick');
+const show=f=>{buttons.forEach(b=>{const on=b.dataset.filter===f;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+items.forEach(a=>{a.hidden=!f||(f!=='all'&&!a.dataset.category.split(' ').includes(f))});pick.hidden=!!f;box.scrollTop=0};
+buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.filter)));box.addEventListener('close',()=>show(''));show('')})();
 
 // Show the product name instead of a broken image until the file exists
 document.querySelectorAll('img[data-fallback]').forEach(i=>{const hide=()=>{i.hidden=true};i.addEventListener('error',hide);if(i.complete&&!i.naturalWidth&&i.loading!=='lazy')hide()});
