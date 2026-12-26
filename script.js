@@ -39,3 +39,15 @@ for(const f of F){f.y+=f.v*dt;f.x+=Math.sin(t/900+f.p)*.35;if(f.y>H+4)Object.ass
 requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
 
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();$("#"+b.dataset.open).showModal()}));
+
+// Product category filters (software, packages and products)
+(()=>{const buttons=[...document.querySelectorAll('[data-filter]')],zones=[...document.querySelectorAll('[data-zone]')];
+buttons.forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;buttons.forEach(b=>{const on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+zones.forEach(z=>{let shown=0;z.querySelectorAll('article[data-category]').forEach(a=>{a.hidden=f!=='all'&&!a.dataset.category.split(' ').includes(f);if(!a.hidden)shown++});z.hidden=!shown})}))})();
+
+// Show the product name instead of a broken image until the file exists
+document.querySelectorAll('img[data-fallback]').forEach(i=>{const hide=()=>{i.hidden=true};i.addEventListener('error',hide);if(i.complete&&!i.naturalWidth&&i.loading!=='lazy')hide()});
+
+// Customer hub tabs: keep the original forms and actions intact
+(()=>{const tabs=[...document.querySelectorAll('.hub-tab')],panels=[...document.querySelectorAll('.hub-panel')];
+tabs.forEach(tab=>tab.addEventListener('click',()=>{const id=tab.dataset.tab;tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active))});panels.forEach(panel=>{const active=panel.id===id;panel.hidden=!active;panel.classList.toggle('active',active)})}))})();
