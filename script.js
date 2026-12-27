@@ -145,3 +145,9 @@ const css=document.createElement("style");css.textContent=`#features #guide{max-
 @media(prefers-reduced-motion:reduce){#guide h2 span,#guide summary span{animation:none}}
 #funcs table{display:block}#funcs tbody{width:100%}`;
 document.head.append(css)})();
+
+// clean look: no frames around the guide, and no title or intro above it
+(()=>{document.querySelectorAll("#features>h2,#features>p:first-of-type").forEach(e=>e.remove());
+const css=document.createElement("style");css.textContent=`#features #guide{border:0;box-shadow:none;background:transparent;padding:0}
+#features #guide details{border:0;background:transparent;box-shadow:none}#features #guide summary{text-align:center}
+#guide h2::after{display:none}`;document.head.append(css)})();
