@@ -108,10 +108,17 @@ const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
 const box=document.createElement("div");box.className="count";
 box.innerHTML=`<p></p><strong role="timer"></strong>`;before.before(box);
 const css=document.createElement("style");css.textContent=`.count{margin:16px;padding:14px;text-align:center;border:3px solid #e61919;border-radius:12px;background:#0a0808;box-shadow:0 0 22px #e6191988}
+.trial a.btn.go{display:block;width:max-content;max-width:90%;margin:8px auto;padding:10px 22px;font-weight:800;color:#fff;border-radius:8px;border:2px solid transparent;background:linear-gradient(110deg,#e61919 35%,#ffd36b 50%,#ff7b00 65%) padding-box,repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/10px 10px border-box;background-size:250% 100%,10px 10px;text-shadow:0 1px 3px #000;animation:race 1.6s linear infinite,glow .8s ease-in-out infinite alternate}
+@keyframes race{from{background-position:150% 0,0 0}to{background-position:-100% 0,20px 0}}@keyframes glow{from{box-shadow:0 0 6px #e61919}to{box-shadow:0 0 20px #ff7b00}}
+@media(prefers-reduced-motion:reduce){.trial a.btn.go{animation:none}}
 .count p{margin:0;font-weight:700;font-size:1.1rem}.count strong{display:block;color:#ff2b2b;font-size:clamp(3.5rem,22vw,8rem);line-height:1.1;font-variant-numeric:tabular-nums;text-shadow:0 0 18px #e61919}`;document.head.append(css);
 const label=box.querySelector("p"),num=box.querySelector("strong");let done=null;
 const tick=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));
 num.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
 if(done!==!left){done=!left;label.innerHTML=left?both("นับถอยหลังปล่อยดาวน์โหลด พร้อมให้ทดสอบ","Countdown to the test download release"):both("ครบเวลาแล้ว รอลิงก์ดาวน์โหลดสักครู่","Time is up. The download link is coming shortly.")}
-if(!left)clearInterval(id)};
-const id=setInterval(tick,1000);tick()})();
+if(!left){clearInterval(id);release()}};
+function release(){box.remove();const a=$(".trial a.btn");if(!a)return;
+a.href="https://drive.google.com/drive/folders/1IvJRad2OG_QoB5QN108BU_0V-KjLlEZL";a.target="_blank";a.rel="noopener";a.removeAttribute("aria-disabled");a.classList.add("go");
+a.innerHTML=both("🏁 ดาวน์โหลด ทดลองใช้ฟรี 7 วัน 🏁","🏁 Download the 7-day free trial 🏁");
+const note=$("#download .notice");if(note)note.innerHTML=both("เปิดให้ดาวน์โหลดแล้ว ทดลองใช้ฟรี 7 วัน","Download is open. Try it free for 7 days.")}
+let id;id=setInterval(tick,1000);tick()})();
