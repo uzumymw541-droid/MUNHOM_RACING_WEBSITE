@@ -10,15 +10,22 @@ const n=g.children.length;
 [...g.children].forEach((f,i)=>{const c=f.querySelector("figcaption"),t=c.firstChild;if(t.nodeType===3)t.textContent=`${i+1}/${n} · `;else c.prepend(`${i+1}/${n} · `)});
 swipe.innerHTML=both(`ปัดซ้าย-ขวาเพื่อดูครบ ${n} ภาพ`,`Swipe to see all ${n} images`);
 const v=document.createElement("figure");v.className="promo";
-v.innerHTML=`<video src="assets/promo.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>${both("เวอร์ชั่นแรก กำลังพัฒนาให้ดีกว่าเดิม No.1 Android!!","First version, still getting better. No.1 Android!!")}</figcaption>`;
-v.querySelector("video").onerror=()=>{v.hidden=true};
+v.innerHTML=`<video autoplay muted loop playsinline controls preload="metadata"><source src="assets/promo.mp4" type="video/mp4"><source src="assets/VID_20261227_052242_2.mp4" type="video/mp4"></video><figcaption>${both("เวอร์ชั่นแรก กำลังพัฒนาให้ดีกว่าเดิม No.1 Android!!","First version, still getting better. No.1 Android!!")}</figcaption>`;
+v.querySelector("source:last-child").onerror=()=>{v.hidden=true};
 trial.before(v);
-const top=document.createElement("section");top.className="showcase";top.append(swipe,g,arrows);$("main").prepend(top);
+const top=document.createElement("section");top.className="showcase";top.append(swipe,g,arrows);$(".hero").after(top);
 trial.querySelector("p").remove();
 const a=trial.querySelector("a");a.removeAttribute("href");a.removeAttribute("target");a.setAttribute("aria-disabled","true");
 a.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
+const note=$("#download .notice");if(note)note.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
+// faint background videos behind the software and download sections
+[["#software-suite","bg1.mp4","VID_20261227_052242_1.mp4"],["#customer-hub","bg2.mp4","VID_20261227_052242_4.mp4"]].forEach(([id,small,big])=>{const sec=$(id);if(!sec)return;
+const b=document.createElement("video");b.className="bgv";b.muted=b.loop=b.playsInline=true;b.preload="none";b.setAttribute("aria-hidden","true");
+b.innerHTML=`<source src="${small}" type="video/mp4"><source src="${big}" type="video/mp4">`;sec.classList.add("has-bgv");sec.prepend(b);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)new IntersectionObserver(e=>{e[0].isIntersecting?b.play().catch(()=>{}):b.pause()}).observe(sec)});
 const css=document.createElement("style");css.textContent=`
 .showcase{padding-top:12px;padding-bottom:0}
+.has-bgv{position:relative;isolation:isolate}.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:-1;pointer-events:none}
 .gallery figure img{object-fit:contain}
 .promo{margin:16px 0;text-align:center}.promo video{width:100%;height:auto;border-radius:8px}
 .promo figcaption{margin-top:8px;font-weight:600}
