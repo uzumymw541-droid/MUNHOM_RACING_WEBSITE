@@ -1,0 +1,97 @@
+const $=s=>document.querySelector(s),root=document.documentElement;
+const say=(th,en)=>root.lang==="th"?th:en;
+let timer;function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,6000)}
+try{if(localStorage.getItem("lang")==="en")root.lang="en"}catch{}
+// layout: gallery (with chip table) on top, video in its old place (runs before the slider code)
+(()=>{const g=$("#gallery"),swipe=$(".swipe"),arrows=$("[data-go]").parentElement,chip=$("figure.chip"),trial=$(".trial");
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+if(chip){chip.classList.remove("chip");g.append(chip)}
+const n=g.children.length;
+[...g.children].forEach((f,i)=>{const c=f.querySelector("figcaption"),t=c.firstChild;if(t.nodeType===3)t.textContent=`${i+1}/${n} · `;else c.prepend(`${i+1}/${n} · `)});
+swipe.innerHTML=both(`ปัดซ้าย-ขวาเพื่อดูครบ ${n} ภาพ`,`Swipe to see all ${n} images`);
+const v=document.createElement("figure");v.className="promo";
+v.innerHTML=`<video autoplay muted loop playsinline controls preload="metadata"><source src="assets/promo.mp4" type="video/mp4"><source src="assets/VID_20261227_052242_2.mp4" type="video/mp4"></video><figcaption>${both("เวอร์ชั่นแรก กำลังพัฒนาให้ดีกว่าเดิม No.1 Android!!","First version, still getting better. No.1 Android!!")}</figcaption>`;
+v.querySelector("source:last-child").onerror=()=>{v.hidden=true};
+trial.before(v);
+const top=document.createElement("section");top.className="showcase";top.append(swipe,g,arrows);$(".hero").after(top);
+trial.querySelector("p").remove();
+const a=trial.querySelector("a");a.removeAttribute("href");a.removeAttribute("target");a.setAttribute("aria-disabled","true");
+a.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
+const note=$("#download .notice");if(note)note.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
+// faint background videos behind the software and download sections
+[["#software-suite","bg1.mp4","VID_20261227_052242_1.mp4"],["#customer-hub","bg2.mp4","VID_20261227_052242_4.mp4"]].forEach(([id,small,big])=>{const sec=$(id);if(!sec)return;
+const b=document.createElement("video");b.className="bgv";b.muted=b.loop=b.playsInline=true;b.preload="none";b.setAttribute("aria-hidden","true");
+b.innerHTML=`<source src="${small}" type="video/mp4"><source src="${big}" type="video/mp4">`;sec.classList.add("has-bgv");sec.prepend(b);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)new IntersectionObserver(e=>{e[0].isIntersecting?b.play().catch(()=>{}):b.pause()}).observe(sec)});
+const css=document.createElement("style");css.textContent=`
+.showcase{padding-top:12px;padding-bottom:0}
+.has-bgv{position:relative;isolation:isolate}.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:-1;pointer-events:none}
+.gallery figure img{object-fit:contain}
+.promo{margin:16px 0;text-align:center}.promo video{width:100%;height:auto;border-radius:8px}
+.promo figcaption{margin-top:8px;font-weight:600}
+.trial a.btn[aria-disabled]{display:block;cursor:default;background:#0a0808;border:2px solid #a23cff;box-shadow:0 0 18px #a23cff88}
+.trial a.btn[aria-disabled] span{font-size:clamp(1rem,4.5vw,1.4rem);background:linear-gradient(90deg,#ff2b2b,#22d65a,#a23cff,#ff2b2b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+@media(prefers-reduced-motion:reduce){.trial a.btn[aria-disabled] span{animation:none}}
+#funcs,#specs,#guide{padding-top:12px;padding-bottom:12px;font-size:.85rem;line-height:1.35}
+#funcs h2,#specs h2,#guide h2{font-size:1.15rem;margin:0 0 8px}
+#funcs table,#funcs tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;width:100%}
+#funcs tr:first-child{display:none}
+#funcs tr{display:flex;justify-content:space-between;align-items:center;gap:6px;border:1px solid #ffffff22}
+#funcs th,#funcs td{border:0;padding:4px 6px}#funcs td{font-size:0;color:#22d65a}#funcs td::before{content:"✔";font-size:.9rem}
+#funcs td span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#funcs p{margin:6px 0 0}
+#specs .split{gap:6px}#specs .panel{padding:8px}#specs h3{margin:0 0 4px;font-size:.95rem}#specs ul{margin:0;padding-left:16px}
+#guide details{margin:4px 0}#guide summary{padding:6px 8px}#guide p,#guide ul{margin:4px 0}`;
+document.head.append(css);
+const d=$("#guide details[open]");if(d)d.open=false})();
+$("#lang").onclick=()=>{root.lang=say("en","th");try{localStorage.setItem("lang",root.lang)}catch{}$("#result").hidden=true};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=$("#gallery");g.scrollBy({left:b.dataset.go*g.clientWidth,behavior:"smooth"})});
+$("#order").onsubmit=e=>{
+ e.preventDefault();const em=e.target.elements.e;if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){em.setAttribute("aria-invalid","true");em.focus();toast(say("อีเมลไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง","Invalid email address. Please check it."));return}em.removeAttribute("aria-invalid");const f=new FormData(e.target),s=say("สั่งซื้อคีย์ MUNHOM ECU","MUNHOM ECU key order");
+ const m=`${s}\n${say("ชื่อ","Name")}: ${f.get("n")}\n${say("อีเมลรับคีย์","Email for key")}: ${f.get("e")}\n${say("รุ่นรถ","Motorcycle")}: ${f.get("m")}\nDevice ID: ${f.get("d")}\n${say("รุ่นแอป","Edition")}: ${f.get("p")}`;
+ $("#msg").value=m;$("#result").hidden=false;$("#mail").href=`mailto:uzumymw541@gmail.com?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(m)}`;
+ toast(say("ยังไม่ได้ส่ง กรุณากดปุ่มด้านล่างเพื่อส่งให้แอดมิน","Not sent yet. Send it with the buttons below."))};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#msg").value);toast(say("คัดลอกแล้ว","Copied"))}catch{$("#msg").select();toast(say("กดค้างเพื่อคัดลอก","Press and hold to copy"))}};
+document.querySelectorAll("[data-line]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();$("#linebox").showModal()}));
+document.querySelectorAll(".zoom").forEach(b=>b.onclick=()=>{const i=b.querySelector("img"),z=$("#zoombox img");z.src=i.src;z.alt=i.alt;$("#zoombox").showModal()});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#linebox").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$("#trackform").onsubmit=e=>{e.preventDefault();const n=new FormData(e.target).get("track").replace(/[^A-Za-z0-9]/g,"");if(!n){toast(say("กรุณากรอกเลขพัสดุ","Enter a tracking number"));return}window.open("https://th.kex-express.com/th/track/?track="+encodeURIComponent(n),"_blank","noopener")};
+// auto-slide every 3.5 s; waits while touched, hovered, zoomed or off screen
+(()=>{const g=$("#gallery");let hold=false,seen=false,until=0;
+const wait=()=>{until=Date.now()+5000};
+g.addEventListener("pointerdown",()=>{hold=true});
+["pointerup","pointercancel","touchend"].forEach(t=>addEventListener(t,()=>{if(hold){hold=false;wait()}}));
+g.addEventListener("touchstart",()=>{hold=true},{passive:true});
+g.addEventListener("wheel",wait,{passive:true});
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",wait));
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(g);
+setInterval(()=>{if(hold||!seen||document.hidden||document.querySelector("dialog[open]")||Date.now()<until)return;
+const w=g.clientWidth+16,n=g.children.length,i=Math.round(g.scrollLeft/w);
+g.scrollTo({left:((i+1)%n)*w,behavior:"smooth"})},3500)})();
+// falling snow
+(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const c=document.createElement("canvas");c.id="snow";c.setAttribute("aria-hidden","true");document.body.append(c);
+const x=c.getContext("2d");let W,H,F=[],last=0;
+const make=y=>({x:Math.random()*W,y,r:1+Math.random()*2.5,v:25+Math.random()*45,p:Math.random()*6});
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);F=Array.from({length:Math.min(120,Math.round(W/6))},()=>make(Math.random()*H))};
+size();let w=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;size()}});
+const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";
+for(const f of F){f.y+=f.v*dt;f.x+=Math.sin(t/900+f.p)*.35;if(f.y>H+4)Object.assign(f,make(-4));x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}
+requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
+
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();$("#"+b.dataset.open).showModal()}));
+
+// Product catalogue: products appear only after a category is chosen
+(()=>{const box=$('#catalog'),buttons=[...box.querySelectorAll('[data-filter]')],items=[...box.querySelectorAll('article[data-category]')],pick=box.querySelector('.pick');
+const show=f=>{buttons.forEach(b=>{const on=b.dataset.filter===f;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+items.forEach(a=>{a.hidden=!f||(f!=='all'&&!a.dataset.category.split(' ').includes(f))});pick.hidden=!!f;box.scrollTop=0};
+buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.filter)));box.addEventListener('close',()=>show(''));show('')})();
+
+// Show the product name instead of a broken image until the file exists
+document.querySelectorAll('img[data-fallback]').forEach(i=>{const hide=()=>{i.hidden=true};i.addEventListener('error',hide);if(i.complete&&!i.naturalWidth&&i.loading!=='lazy')hide()});
+
+// Customer hub tabs: keep the original forms and actions intact
+(()=>{const tabs=[...document.querySelectorAll('.hub-tab')],panels=[...document.querySelectorAll('.hub-panel')];
+tabs.forEach(tab=>tab.addEventListener('click',()=>{const id=tab.dataset.tab;tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active))});panels.forEach(panel=>{const active=panel.id===id;panel.hidden=!active;panel.classList.toggle('active',active)})}))})();
