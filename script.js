@@ -23,14 +23,8 @@ trial.querySelector("p").remove();
 const a=trial.querySelector("a");a.href="https://drive.google.com/drive/folders/1IvJRad2OG_QoB5QN108BU_0V-KjLlEZL";a.target="_blank";a.classList.add("latest");
 a.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
 const note=$("#download .notice");if(note)note.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
-// faint background videos behind the software and download sections
-[["#software-suite","bg1.mp4","VID_20261227_052242_1.mp4"],["#customer-hub","bg2.mp4","VID_20261227_052242_4.mp4"]].forEach(([id,small,big])=>{const sec=$(id);if(!sec)return;
-const b=document.createElement("video");b.className="bgv";b.muted=b.loop=b.playsInline=true;b.preload="none";b.setAttribute("aria-hidden","true");
-b.innerHTML=`<source src="${small}" type="video/mp4"><source src="${big}" type="video/mp4">`;sec.classList.add("has-bgv");sec.prepend(b);
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)new IntersectionObserver(e=>{e[0].isIntersecting?b.play().catch(()=>{}):b.pause()}).observe(sec)});
 const css=document.createElement("style");css.textContent=`
 .showcase{padding-top:12px;padding-bottom:0}
-.has-bgv{position:relative;isolation:isolate}.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:-1;pointer-events:none}
 .gallery figure img{object-fit:contain}
 .promo{margin:16px 0;text-align:center}.promo video{width:100%;height:auto;border-radius:8px}
 .vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.vids video{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:20/9;background:#000}
