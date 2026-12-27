@@ -151,3 +151,16 @@ document.head.append(css)})();
 const css=document.createElement("style");css.textContent=`#features #guide{border:0;box-shadow:none;background:transparent;padding:0}
 #features #guide details{border:0;background:transparent;box-shadow:none}#features #guide summary{text-align:center}
 #guide h2::after{display:none}`;document.head.append(css)})();
+
+// small card for the external XDF Utils tool, beside the pre-order section
+(()=>{const sec=$("#products");if(!sec)return;
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const a=document.createElement("a");a.className="xdfbox";a.href="https://xdf-utils.com/";a.target="_blank";a.rel="noopener noreferrer";
+a.innerHTML=`<strong>🔓 XDF Utils</strong>${both("ปลดรหัสแก้ไขไฟล์ XDF ออนไลน์","Unlock XDF edit passwords online")}<small>${both("เว็บภายนอก · ใช้กับไฟล์ของคุณเองหรือที่ได้รับอนุญาตเท่านั้น","External site · only for files you own or may unlock")}</small><em>${both("เปิดหน้าต่าง ↗","Open window ↗")}</em>`;
+a.onclick=e=>{if(matchMedia("(min-width:700px) and (pointer:fine)").matches){e.preventDefault();const w=open(a.href,"xdfutils","popup,width=460,height=720");if(w)w.opener=null;else location.href=a.href}};
+sec.append(a);sec.classList.add("has-xdf");
+const css=document.createElement("style");css.textContent=`#products.has-xdf{display:grid;grid-template-columns:1fr minmax(130px,200px);gap:8px 12px;align-items:center}
+#products.has-xdf>h2,#products.has-xdf>p{grid-column:1;min-width:0}
+.xdfbox{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;gap:4px;text-align:center;padding:10px;border:2px solid #2fa8ff;border-radius:10px;background:#0a0808;color:#fff;text-decoration:none;font-size:.85rem;box-shadow:0 0 14px #2fa8ff66}
+.xdfbox strong{font-size:1rem;color:#2fa8ff}.xdfbox small{opacity:.75;font-size:.7rem}.xdfbox em{font-style:normal;font-weight:700;background:#e61919;border-radius:6px;padding:5px}`;
+document.head.append(css)})();
