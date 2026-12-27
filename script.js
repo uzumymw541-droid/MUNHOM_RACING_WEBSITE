@@ -20,7 +20,7 @@ const io=new IntersectionObserver(e=>e.forEach(t=>{const c=t.target;if(t.interse
 trial.before(v);
 const top=document.createElement("section");top.className="showcase";top.append(swipe,g,arrows);$(".hero").after(top);
 trial.querySelector("p").remove();
-const a=trial.querySelector("a");a.removeAttribute("href");a.removeAttribute("target");a.setAttribute("aria-disabled","true");
+const a=trial.querySelector("a");a.href="https://drive.google.com/drive/folders/1IvJRad2OG_QoB5QN108BU_0V-KjLlEZL";a.target="_blank";a.classList.add("latest");
 a.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
 const note=$("#download .notice");if(note)note.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
 // faint background videos behind the software and download sections
@@ -35,10 +35,10 @@ const css=document.createElement("style");css.textContent=`
 .promo{margin:16px 0;text-align:center}.promo video{width:100%;height:auto;border-radius:8px}
 .vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.vids video{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:20/9;background:#000}
 .promo figcaption{margin-top:8px;font-weight:600}
-.trial a.btn[aria-disabled]{display:block;cursor:default;background:#0a0808;border:2px solid #a23cff;box-shadow:0 0 18px #a23cff88}
-.trial a.btn[aria-disabled] span{font-size:clamp(1rem,4.5vw,1.4rem);background:linear-gradient(90deg,#ff2b2b,#22d65a,#a23cff,#ff2b2b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
+.trial a.btn.latest{display:block;cursor:pointer;background:#0a0808;border:2px solid #a23cff;box-shadow:0 0 18px #a23cff88}
+.trial a.btn.latest span{font-size:clamp(1rem,4.5vw,1.4rem);background:linear-gradient(90deg,#ff2b2b,#22d65a,#a23cff,#ff2b2b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
 @keyframes shine{to{background-position:200% center}}
-@media(prefers-reduced-motion:reduce){.trial a.btn[aria-disabled] span{animation:none}}
+@media(prefers-reduced-motion:reduce){.trial a.btn.latest span{animation:none}}
 #funcs,#specs,#guide{padding-top:12px;padding-bottom:12px;font-size:.85rem;line-height:1.35}
 #funcs h2,#specs h2,#guide h2{font-size:1.15rem;margin:0 0 8px}
 #funcs table,#funcs tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;width:100%}

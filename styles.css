@@ -174,3 +174,8 @@ h2{font-size:1.25rem}.hero h1{font-size:1.9rem}section{scroll-margin-top:4.5rem}
 .feat-product{border:2px solid var(--gold)}.feat-product>.zoom img{width:100%;height:13rem;object-fit:contain}.feat-product h3{font-size:1.05rem}
 .feat-product .glow{margin-top:.3rem}.feat-product .glow .price{font-size:1.2rem}.feat-product .glow .btn{display:block;width:100%;margin:.4rem 0 0;padding:.55rem .3rem;font-size:.9rem}
 .feat-product .tag{margin:.4rem 0;font-size:.78rem;padding:.2rem .35rem}
+
+/* app info menu */
+.info-bar{max-width:1040px;margin:0 auto;padding:.4rem clamp(1.1rem,5vw,2.5rem);text-align:right}
+.info-open{width:auto;font-size:.85rem;padding:.4rem .9rem;border-radius:999px}
+.appinfo{text-align:left}.appinfo section{padding:.8rem 0}
