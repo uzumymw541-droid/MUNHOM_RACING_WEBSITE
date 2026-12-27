@@ -132,3 +132,16 @@ const css=document.createElement("style");css.textContent=`#software-suite .sw-g
 #software-suite .sw-grid>article{flex:1 0 clamp(230px,23%,320px);min-width:0;scroll-snap-align:start}
 .preorder{position:relative}.preorder .corner{position:absolute;top:0;right:0;z-index:2;background:linear-gradient(90deg,#e61919,#ff7b00);color:#fff;font-weight:700;font-size:.85rem;padding:5px 10px;border-radius:0 8px 0 10px;pointer-events:none}
 .preorder .zoom img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}`;document.head.append(css)})();
+
+// app guide: move it out of the app-info popup, in place of the 8 feature items
+(()=>{const guide=$("#guide"),feat=$("#features .feat");if(!guide||!feat)return;
+feat.replaceWith(guide);
+const css=document.createElement("style");css.textContent=`#features #guide{max-width:760px;margin:12px auto;padding:14px;border:2px solid #ff7b00;border-radius:14px;background:#0a0808e6;box-shadow:0 0 18px #e6191966;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;align-items:start;font-size:.9rem;line-height:1.5}
+#features #guide h2{grid-column:1/-1;text-align:center;font-size:1.2rem;margin:0}
+#features #guide details{margin:0;border-radius:8px}#features #guide details[open]{grid-column:1/-1}
+#features #guide summary{padding:10px 12px;font-weight:700;cursor:pointer}
+#guide h2 span,#guide summary span{background:linear-gradient(100deg,#fff 40%,#ffd36b 48%,#ff2b2b 52%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:run 2.8s linear infinite}
+@keyframes run{from{background-position:100% 0}to{background-position:-66% 0}}
+@media(prefers-reduced-motion:reduce){#guide h2 span,#guide summary span{animation:none}}
+#funcs table{display:block}#funcs tbody{width:100%}`;
+document.head.append(css)})();
