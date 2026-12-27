@@ -10,8 +10,13 @@ const n=g.children.length;
 [...g.children].forEach((f,i)=>{const c=f.querySelector("figcaption"),t=c.firstChild;if(t.nodeType===3)t.textContent=`${i+1}/${n} · `;else c.prepend(`${i+1}/${n} · `)});
 swipe.innerHTML=both(`ปัดซ้าย-ขวาเพื่อดูครบ ${n} ภาพ`,`Swipe to see all ${n} images`);
 const v=document.createElement("figure");v.className="promo";
-v.innerHTML=`<video autoplay muted loop playsinline controls preload="metadata"><source src="assets/promo.mp4" type="video/mp4"><source src="assets/VID_20261227_052242_2.mp4" type="video/mp4"></video><figcaption>${both("เวอร์ชั่นแรก กำลังพัฒนาให้ดีกว่าเดิม No.1 Android!!","First version, still getting better. No.1 Android!!")}</figcaption>`;
-v.querySelector("source:last-child").onerror=()=>{v.hidden=true};
+v.innerHTML=`<div class="vids"><video autoplay muted playsinline controls preload="metadata"><source src="assets/promo.mp4" type="video/mp4"><source src="assets/VID_20261227_052242_2.mp4" type="video/mp4"></video><video muted playsinline controls preload="metadata" src="VID_20261227_052242_1.mp4"></video></div><figcaption>${both("เวอร์ชั่นแรก กำลังพัฒนาให้ดีกว่าเดิม No.1 Android!!","First version, still getting better. No.1 Android!!")}</figcaption>`;
+// two clips side by side: swipe, or auto-switch when one ends; sound at half volume
+(()=>{const row=v.querySelector(".vids"),list=[...row.children];let cur=0;
+const go=i=>{cur=i;row.scrollTo({left:list[i].offsetLeft-list[0].offsetLeft,behavior:"smooth"})};
+list.forEach((x,i)=>{x.volume=.5;x.onended=()=>{const j=(i+1)%list.length;go(j);list[j].currentTime=0;list[j].play().catch(()=>{})};
+x.onplay=()=>{cur=i;list.forEach(o=>{if(o!==x)o.pause()})}});
+const io=new IntersectionObserver(e=>e.forEach(t=>{const c=t.target;if(t.intersectionRatio>.6){if(list.indexOf(c)!==cur)c.muted=list[cur].muted;c.play().catch(()=>{})}else c.pause()}),{threshold:[0,.6]});list.forEach(c=>io.observe(c))})();
 trial.before(v);
 const top=document.createElement("section");top.className="showcase";top.append(swipe,g,arrows);$(".hero").after(top);
 trial.querySelector("p").remove();
@@ -28,6 +33,7 @@ const css=document.createElement("style");css.textContent=`
 .has-bgv{position:relative;isolation:isolate}.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:-1;pointer-events:none}
 .gallery figure img{object-fit:contain}
 .promo{margin:16px 0;text-align:center}.promo video{width:100%;height:auto;border-radius:8px}
+.vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.vids video{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:20/9;background:#000}
 .promo figcaption{margin-top:8px;font-weight:600}
 .trial a.btn[aria-disabled]{display:block;cursor:default;background:#0a0808;border:2px solid #a23cff;box-shadow:0 0 18px #a23cff88}
 .trial a.btn[aria-disabled] span{font-size:clamp(1rem,4.5vw,1.4rem);background:linear-gradient(90deg,#ff2b2b,#22d65a,#a23cff,#ff2b2b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
