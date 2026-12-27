@@ -20,19 +20,25 @@ const io=new IntersectionObserver(e=>e.forEach(t=>{const c=t.target;if(t.interse
 trial.before(v);
 const top=document.createElement("section");top.className="showcase";top.append(swipe,g,arrows);$(".hero").after(top);
 trial.querySelector("p").remove();
-const a=trial.querySelector("a");a.href="https://drive.google.com/drive/folders/1IvJRad2OG_QoB5QN108BU_0V-KjLlEZL";a.target="_blank";a.classList.add("latest");
+const a=trial.querySelector("a");a.removeAttribute("href");a.removeAttribute("target");a.setAttribute("aria-disabled","true");
 a.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
 const note=$("#download .notice");if(note)note.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
+// faint background videos behind the software and download sections
+[["#software-suite","bg1.mp4","VID_20261227_052242_1.mp4"],["#customer-hub","bg2.mp4","VID_20261227_052242_4.mp4"]].forEach(([id,small,big])=>{const sec=$(id);if(!sec)return;
+const b=document.createElement("video");b.className="bgv";b.muted=b.loop=b.playsInline=true;b.preload="none";b.setAttribute("aria-hidden","true");
+b.innerHTML=`<source src="${small}" type="video/mp4"><source src="${big}" type="video/mp4">`;sec.classList.add("has-bgv");sec.prepend(b);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)new IntersectionObserver(e=>{e[0].isIntersecting?b.play().catch(()=>{}):b.pause()}).observe(sec)});
 const css=document.createElement("style");css.textContent=`
 .showcase{padding-top:12px;padding-bottom:0}
+.has-bgv{position:relative;isolation:isolate}.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;z-index:-1;pointer-events:none}
 .gallery figure img{object-fit:contain}
 .promo{margin:16px 0;text-align:center}.promo video{width:100%;height:auto;border-radius:8px}
 .vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.vids video{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:20/9;background:#000}
 .promo figcaption{margin-top:8px;font-weight:600}
-.trial a.btn.latest{display:block;cursor:pointer;background:#0a0808;border:2px solid #a23cff;box-shadow:0 0 18px #a23cff88}
-.trial a.btn.latest span{font-size:clamp(1rem,4.5vw,1.4rem);background:linear-gradient(90deg,#ff2b2b,#22d65a,#a23cff,#ff2b2b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
+.trial a.btn[aria-disabled]{display:block;cursor:default;background:#0a0808;border:2px solid #a23cff;box-shadow:0 0 18px #a23cff88}
+.trial a.btn[aria-disabled] span{font-size:clamp(1rem,4.5vw,1.4rem);background:linear-gradient(90deg,#ff2b2b,#22d65a,#a23cff,#ff2b2b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
 @keyframes shine{to{background-position:200% center}}
-@media(prefers-reduced-motion:reduce){.trial a.btn.latest span{animation:none}}
+@media(prefers-reduced-motion:reduce){.trial a.btn[aria-disabled] span{animation:none}}
 #funcs,#specs,#guide{padding-top:12px;padding-bottom:12px;font-size:.85rem;line-height:1.35}
 #funcs h2,#specs h2,#guide h2{font-size:1.15rem;margin:0 0 8px}
 #funcs table,#funcs tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;width:100%}
@@ -95,3 +101,17 @@ document.querySelectorAll('img[data-fallback]').forEach(i=>{const hide=()=>{i.hi
 // Customer hub tabs: keep the original forms and actions intact
 (()=>{const tabs=[...document.querySelectorAll('.hub-tab')],panels=[...document.querySelectorAll('.hub-panel')];
 tabs.forEach(tab=>tab.addEventListener('click',()=>{const id=tab.dataset.tab;tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active))});panels.forEach(panel=>{const active=panel.id===id;panel.hidden=!active;panel.classList.toggle('active',active)})}))})();
+
+// 30-minute release countdown: one shared end time (Thai time), so a refresh does not restart it
+(()=>{const end=Date.parse("2026-12-27T17:00:00+07:00"),before=$("#software-suite");if(!before)return;
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const box=document.createElement("div");box.className="count";
+box.innerHTML=`<p></p><strong role="timer"></strong>`;before.before(box);
+const css=document.createElement("style");css.textContent=`.count{margin:16px;padding:14px;text-align:center;border:3px solid #e61919;border-radius:12px;background:#0a0808;box-shadow:0 0 22px #e6191988}
+.count p{margin:0;font-weight:700;font-size:1.1rem}.count strong{display:block;color:#ff2b2b;font-size:clamp(3.5rem,22vw,8rem);line-height:1.1;font-variant-numeric:tabular-nums;text-shadow:0 0 18px #e61919}`;document.head.append(css);
+const label=box.querySelector("p"),num=box.querySelector("strong");let done=null;
+const tick=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));
+num.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+if(done!==!left){done=!left;label.innerHTML=left?both("นับถอยหลังปล่อยดาวน์โหลด พร้อมให้ทดสอบ","Countdown to the test download release"):both("ครบเวลาแล้ว รอลิงก์ดาวน์โหลดสักครู่","Time is up. The download link is coming shortly.")}
+if(!left)clearInterval(id)};
+const id=setInterval(tick,1000);tick()})();
