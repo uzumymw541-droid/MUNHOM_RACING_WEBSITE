@@ -2,6 +2,42 @@ const $=s=>document.querySelector(s),root=document.documentElement;
 const say=(th,en)=>root.lang==="th"?th:en;
 let timer;function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,6000)}
 try{if(localStorage.getItem("lang")==="en")root.lang="en"}catch{}
+// layout: gallery (with chip table) on top, video in its old place (runs before the slider code)
+(()=>{const g=$("#gallery"),swipe=$(".swipe"),arrows=$("[data-go]").parentElement,chip=$("figure.chip"),trial=$(".trial");
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+if(chip){chip.classList.remove("chip");g.append(chip)}
+const n=g.children.length;
+[...g.children].forEach((f,i)=>{const c=f.querySelector("figcaption"),t=c.firstChild;if(t.nodeType===3)t.textContent=`${i+1}/${n} · `;else c.prepend(`${i+1}/${n} · `)});
+swipe.innerHTML=both(`ปัดซ้าย-ขวาเพื่อดูครบ ${n} ภาพ`,`Swipe to see all ${n} images`);
+const v=document.createElement("figure");v.className="promo";
+v.innerHTML=`<video src="assets/promo.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>${both("เวอร์ชั่นแรก กำลังพัฒนาให้ดีกว่าเดิม No.1 Android!!","First version, still getting better. No.1 Android!!")}</figcaption>`;
+v.querySelector("video").onerror=()=>{v.hidden=true};
+trial.before(v);
+const top=document.createElement("section");top.className="showcase";top.append(swipe,g,arrows);$("main").prepend(top);
+trial.querySelector("p").remove();
+const a=trial.querySelector("a");a.removeAttribute("href");a.removeAttribute("target");a.setAttribute("aria-disabled","true");
+a.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
+const css=document.createElement("style");css.textContent=`
+.showcase{padding-top:12px;padding-bottom:0}
+.gallery figure img{object-fit:contain}
+.promo{margin:16px 0;text-align:center}.promo video{width:100%;height:auto;border-radius:8px}
+.promo figcaption{margin-top:8px;font-weight:600}
+.trial a.btn[aria-disabled]{display:block;cursor:default;background:#0a0808;border:2px solid #a23cff;box-shadow:0 0 18px #a23cff88}
+.trial a.btn[aria-disabled] span{font-size:clamp(1rem,4.5vw,1.4rem);background:linear-gradient(90deg,#ff2b2b,#22d65a,#a23cff,#ff2b2b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+@media(prefers-reduced-motion:reduce){.trial a.btn[aria-disabled] span{animation:none}}
+#funcs,#specs,#guide{padding-top:12px;padding-bottom:12px;font-size:.85rem;line-height:1.35}
+#funcs h2,#specs h2,#guide h2{font-size:1.15rem;margin:0 0 8px}
+#funcs table,#funcs tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;width:100%}
+#funcs tr:first-child{display:none}
+#funcs tr{display:flex;justify-content:space-between;align-items:center;gap:6px;border:1px solid #ffffff22}
+#funcs th,#funcs td{border:0;padding:4px 6px}#funcs td{font-size:0;color:#22d65a}#funcs td::before{content:"✔";font-size:.9rem}
+#funcs td span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#funcs p{margin:6px 0 0}
+#specs .split{gap:6px}#specs .panel{padding:8px}#specs h3{margin:0 0 4px;font-size:.95rem}#specs ul{margin:0;padding-left:16px}
+#guide details{margin:4px 0}#guide summary{padding:6px 8px}#guide p,#guide ul{margin:4px 0}`;
+document.head.append(css);
+const d=$("#guide details[open]");if(d)d.open=false})();
 $("#lang").onclick=()=>{root.lang=say("en","th");try{localStorage.setItem("lang",root.lang)}catch{}$("#result").hidden=true};
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=$("#gallery");g.scrollBy({left:b.dataset.go*g.clientWidth,behavior:"smooth"})});
 $("#order").onsubmit=e=>{
