@@ -122,3 +122,13 @@ a.href="https://drive.google.com/drive/folders/1IvJRad2OG_QoB5QN108BU_0V-KjLlEZL
 a.innerHTML=both("🏁 ดาวน์โหลด ทดลองใช้ฟรี 7 วัน 🏁","🏁 Download the 7-day free trial 🏁");
 const note=$("#download .notice");if(note)note.innerHTML=both("เปิดให้ดาวน์โหลดแล้ว ทดลองใช้ฟรี 7 วัน","Download is open. Try it free for 7 days.")}
 let id;id=setInterval(tick,1000);tick()})();
+
+// packages: drop SET 1 and SET 2, move the wireless box into the software row, tag it as pre-order gear
+(()=>{const grid=$("#software-suite .sw-grid"),sec=$("#packages"),card=sec&&sec.querySelector("article.feat-product");if(!grid||!card)return;
+card.classList.add("sw-card","preorder");
+const tag=document.createElement("span");tag.className="corner";tag.innerHTML='<span lang="th">พรีออเดอร์อุปกรณ์</span><span lang="en">Pre-order gear</span>';
+card.prepend(tag);grid.append(card);sec.remove();
+const css=document.createElement("style");css.textContent=`#software-suite .sw-grid{display:flex;gap:12px;overflow-x:auto;align-items:stretch;scroll-snap-type:x mandatory;padding-bottom:8px}
+#software-suite .sw-grid>article{flex:1 0 clamp(230px,23%,320px);min-width:0;scroll-snap-align:start}
+.preorder{position:relative}.preorder .corner{position:absolute;top:0;right:0;z-index:2;background:linear-gradient(90deg,#e61919,#ff7b00);color:#fff;font-weight:700;font-size:.85rem;padding:5px 10px;border-radius:0 8px 0 10px;pointer-events:none}
+.preorder .zoom img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}`;document.head.append(css)})();
