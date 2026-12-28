@@ -10,24 +10,21 @@ const n=g.children.length;
 [...g.children].forEach((f,i)=>{const c=f.querySelector("figcaption"),t=c.firstChild;if(t.nodeType===3)t.textContent=`${i+1}/${n} · `;else c.prepend(`${i+1}/${n} · `)});
 swipe.innerHTML=both(`ปัดซ้าย-ขวาเพื่อดูครบ ${n} ภาพ`,`Swipe to see all ${n} images`);
 const v=document.createElement("figure");v.className="promo";
-v.innerHTML=`<div class="vids"><video autoplay muted playsinline controls preload="metadata"><source src="assets/promo.mp4" type="video/mp4"><source src="assets/VID_20261227_052242_2.mp4" type="video/mp4"></video><video muted playsinline controls preload="metadata" src="VID_20261227_052242_1.mp4"></video></div><figcaption>${both("เวอร์ชั่นแรก กำลังพัฒนาให้ดีกว่าเดิม No.1 Android!!","First version, still getting better. No.1 Android!!")}</figcaption>`;
-// two clips side by side: swipe, or auto-switch when one ends; sound at half volume
-(()=>{const row=v.querySelector(".vids"),list=[...row.children];let cur=0;
-const go=i=>{cur=i;row.scrollTo({left:list[i].offsetLeft-list[0].offsetLeft,behavior:"smooth"})};
-list.forEach((x,i)=>{x.volume=.5;x.onended=()=>{const j=(i+1)%list.length;go(j);list[j].currentTime=0;list[j].play().catch(()=>{})};
-x.onplay=()=>{cur=i;list.forEach(o=>{if(o!==x)o.pause()})}});
-const io=new IntersectionObserver(e=>e.forEach(t=>{const c=t.target;if(t.intersectionRatio>.6){if(list.indexOf(c)!==cur)c.muted=list[cur].muted;c.play().catch(()=>{})}else c.pause()}),{threshold:[0,.6]});list.forEach(c=>io.observe(c))})();
+v.innerHTML=`<div class="coming">${both("<b>เวอร์ชั่นใหม่กำลังมา</b><strong>ตัวเต็มตัว</strong>","<b>The new version is coming</b><strong>Full release</strong>")}</div>`;
 trial.before(v);
 const top=document.createElement("section");top.className="showcase";top.append(swipe,g,arrows);$(".hero").after(top);
 trial.querySelector("p").remove();
 const a=trial.querySelector("a");a.removeAttribute("href");a.removeAttribute("target");a.setAttribute("aria-disabled","true");
 a.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
 const note=$("#download .notice");if(note)note.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
+const css0=document.createElement("style");css0.textContent=`.promo{margin:16px 0;text-align:center}
+.coming{aspect-ratio:20/9;display:flex;align-items:center;justify-content:center;border:2px solid #e61919;border-radius:8px;background:linear-gradient(115deg,#e6191933 0 18%,transparent 18% 82%,#ff7b0033 82%),#0a0808;box-shadow:0 0 22px #e6191966}
+.coming span[lang]>b,.coming span[lang]>strong{display:block;font-style:italic;font-weight:900;line-height:1.3;padding:0 8px}.coming b{color:#fff;font-size:clamp(1.3rem,6.5vw,3rem)}
+.coming strong{font-size:clamp(2.2rem,12vw,5.5rem);background:linear-gradient(100deg,#e61919,#ff7b00,#ffd36b,#e61919);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
+@media(prefers-reduced-motion:reduce){.coming strong{animation:none}}`;document.head.append(css0);
 const css=document.createElement("style");css.textContent=`
 .showcase{padding-top:12px;padding-bottom:0}
 .gallery figure img{object-fit:contain}
-.promo{margin:16px 0;text-align:center}.promo video{width:100%;height:auto;border-radius:8px}
-.vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.vids video{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:20/9;background:#000}
 .promo figcaption{margin-top:8px;font-weight:600}
 .trial a.btn[aria-disabled]{display:block;cursor:default;background:#0a0808;border:2px solid #a23cff;box-shadow:0 0 18px #a23cff88}
 .trial a.btn[aria-disabled] span{font-size:clamp(1rem,4.5vw,1.4rem);background:linear-gradient(90deg,#ff2b2b,#22d65a,#a23cff,#ff2b2b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
