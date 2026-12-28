@@ -263,3 +263,9 @@ const list=`45-02-30|จับคู่ไฟล์ XDF|XDF matching
 g.innerHTML=list.map(([t,th,en],i)=>`<figure><img src="Screenshot_2026-12-28-14-${t}_9dde5e71932cfadb392078f30bbf8f69.jpg" alt="${en}" loading="lazy" width="1400" height="630" style="width:100%;height:auto;cursor:zoom-in"><figcaption>${i+1}/${list.length} · ${both(th,en)}</figcaption></figure>`).join("");
 g.querySelectorAll("img").forEach(i=>i.onclick=()=>{const z=$("#zoombox img");z.src=i.src;z.alt=i.alt;$("#zoombox").showModal()});
 if(swipe)swipe.innerHTML=both(`ปัดซ้าย-ขวาเพื่อดูครบ ${list.length} ภาพ`,`Swipe to see all ${list.length} images`)})();
+
+// clean up: remove the guide box and the "coming soon" banner, pull the download button up
+(()=>{$("#guide")?.remove();$("figure.promo")?.remove();
+const f=$("#features");if(f&&!f.textContent.trim()&&!f.querySelector("img,video,a,button"))f.classList.add("empty");
+const css=document.createElement("style");css.textContent=`#features.empty{padding:0;margin:0;min-height:0;border:0}
+.showcase{padding-bottom:0;margin-bottom:0}#get-free{padding-top:8px;margin-top:0}#get-free>p:empty{display:none}`;document.head.append(css)})();
