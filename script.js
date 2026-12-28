@@ -140,11 +140,8 @@ const css=document.createElement("style");css.textContent=`#features #guide{max-
 #funcs table{display:block}#funcs tbody{width:100%}`;
 document.head.append(css)})();
 
-// clean look: no frames around the guide, and no title or intro above it
-(()=>{document.querySelectorAll("#features>h2,#features>p:first-of-type").forEach(e=>e.remove());
-const css=document.createElement("style");css.textContent=`#features #guide{border:0;box-shadow:none;background:transparent;padding:0}
-#features #guide details{border:0;background:transparent;box-shadow:none}#features #guide summary{text-align:center}
-#guide h2::after{display:none}`;document.head.append(css)})();
+// no title or intro above the guide
+document.querySelectorAll("#features>h2,#features>p:first-of-type").forEach(e=>e.remove());
 
 // small card for the external XDF Utils tool, beside the pre-order section
 (()=>{const sec=$("#products");if(!sec)return;
@@ -158,3 +155,21 @@ const css=document.createElement("style");css.textContent=`#products.has-xdf{dis
 .xdfbox{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;gap:4px;text-align:center;padding:10px;border:2px solid #2fa8ff;border-radius:10px;background:#0a0808;color:#fff;text-decoration:none;font-size:.85rem;box-shadow:0 0 14px #2fa8ff66}
 .xdfbox strong{font-size:1rem;color:#2fa8ff}.xdfbox small{opacity:.75;font-size:.7rem}.xdfbox em{font-style:normal;font-weight:700;background:#e61919;border-radius:6px;padding:5px}`;
 document.head.append(css)})();
+
+// contacts: LINE removed everywhere, its buttons become email buttons (Facebook stays)
+(()=>{const mail="mailto:uzumymw541@gmail.com";
+document.querySelectorAll("a,button").forEach(el=>{if(el.closest("#linebox"))return;
+const isLine=el.matches('[data-line],[data-open="linebox"],a[href*="line.me"],a[href*="lin.ee"]')||/\bLINE\b|ไลน์/.test(el.textContent);if(!isLine)return;
+const near=el.parentElement;
+if([...near.querySelectorAll('a[href^="mailto:"]')].some(x=>x!==el)){el.remove();return}
+const a=document.createElement("a");a.className=el.className;a.href=mail;a.innerHTML='<span lang="th">อีเมล</span><span lang="en">Email</span>';el.replaceWith(a)});
+document.querySelectorAll('#linebox,img[src*="line-qr"]').forEach(e=>e.remove())})();
+
+// contact channels: LINE removed everywhere, Facebook and email stay
+(()=>{const word=/(?<![-A-Za-z])LINE(?![A-Za-z])/;
+document.querySelectorAll('[data-line],a[href*="line.me"],a[href*="lin.ee"],#linebox,img[src*="line-qr"]').forEach(e=>e.remove());
+document.querySelectorAll("a,button").forEach(e=>{if(word.test(e.textContent)&&!/Facebook/i.test(e.textContent))e.remove()});
+const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let t;
+while((t=walk.nextNode())){if(t.parentElement.closest("script,style")||!word.test(t.data))continue;
+t.data=t.data.replace(/\s*(หรือ|และ|\/|,|·|\||or|and|&)\s*(ทาง|ผ่าน)?\s*LINE(?![A-Za-z])/g,"").replace(/(?<![-A-Za-z])LINE(?![A-Za-z])\s*(หรือ|และ|\/|,|·|\||or|and|&)\s*/g,"")}
+const css=document.createElement("style");css.textContent=`#software-suite article a[href*="facebook"]{flex:1 0 100%;grid-column:1/-1;text-align:center}`;document.head.append(css)})();
