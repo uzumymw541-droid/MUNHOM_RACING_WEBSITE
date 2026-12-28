@@ -18,7 +18,8 @@ const a=trial.querySelector("a");a.removeAttribute("href");a.removeAttribute("ta
 a.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
 const note=$("#download .notice");if(note)note.innerHTML=both("ปิดอัปเดต รอดาวน์โหลดเวอร์ชั่นล่าสุดได้เลย!!!","Closed for update. The latest version is coming!!!");
 const css0=document.createElement("style");css0.textContent=`.promo{margin:16px 0;text-align:center}
-.coming{aspect-ratio:20/9;display:flex;align-items:center;justify-content:center;border:2px solid #e61919;border-radius:8px;background:linear-gradient(115deg,#e6191933 0 18%,transparent 18% 82%,#ff7b0033 82%),#0a0808;box-shadow:0 0 22px #e6191966}
+.coming{aspect-ratio:20/9;display:flex;align-items:center;justify-content:center;border:4px solid transparent;border-radius:10px;background:linear-gradient(115deg,#e6191933 0 18%,transparent 18% 82%,#ff7b0033 82%) padding-box,linear-gradient(#0a0808,#0a0808) padding-box,linear-gradient(90deg,#a23cff,#e61919,#ff7b00,#a23cff) border-box;background-size:auto,auto,200% 100%;animation:edge 3s linear infinite;box-shadow:0 0 14px #a23cffaa,0 0 28px #e6191966}
+@keyframes edge{to{background-position:0 0,0 0,200% 0}}@media(prefers-reduced-motion:reduce){.coming{animation:none}}
 .coming span[lang]>b,.coming span[lang]>strong{display:block;font-style:italic;font-weight:900;line-height:1.3;padding:0 8px}.coming b{color:#fff;font-size:clamp(1.3rem,6.5vw,3rem)}
 .coming strong{font-size:clamp(2.2rem,12vw,5.5rem);background:linear-gradient(100deg,#e61919,#ff7b00,#ffd36b,#e61919);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
 @media(prefers-reduced-motion:reduce){.coming strong{animation:none}}`;document.head.append(css0);
