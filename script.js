@@ -171,3 +171,19 @@ const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let t;
 while((t=walk.nextNode())){if(t.parentElement.closest("script,style")||!word.test(t.data))continue;
 t.data=t.data.replace(/\s*(หรือ|และ|\/|,|·|\||or|and|&)\s*(ทาง|ผ่าน)?\s*LINE(?![A-Za-z])/g,"").replace(/(?<![-A-Za-z])LINE(?![A-Za-z])\s*(หรือ|และ|\/|,|·|\||or|and|&)\s*/g,"")}
 const css=document.createElement("style");css.textContent=`#software-suite article a[href*="facebook"]{flex:1 0 100%;grid-column:1/-1;text-align:center}`;document.head.append(css)})();
+
+// what's new in v5.14.0
+(()=>{const before=$("#software-suite");if(!before)return;
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const items=[["เชื่อมต่อได้ 3 ทาง: USB OTG, Bluetooth, Wi-Fi มีสวิตช์เปิด/ปิดแยกกัน ใช้ทีละทาง","Three connections: USB OTG, Bluetooth, Wi-Fi, each with its own switch, used one at a time"],
+["หน้าจูนน้ำมันและองศาจุดระเบิด เปิดไฟล์ .bin คู่กับ .xdf ได้","Fuel and ignition tuning screens open a .bin file together with an .xdf"],
+["กดค้าง 1 วินาที เครื่องสั่น แล้วลากคลุมช่องตัวเลขได้","Hold for 1 second until it vibrates, then drag to select cells"],
+["มีฐานข้อมูล .xdf ในแอป 11 ชุด: K2TG, K60S, K03 (H01, T61), K1T, K20, K2J, K87, KYJ, KZZ, K2SF (Click160)","11 built-in .xdf definitions: K2TG, K60S, K03 (H01, T61), K1T, K20, K2J, K87, KYJ, KZZ, K2SF (Click160)"],
+["ถ้า .xdf ไม่ตรงกับ .bin แอปจะเตือนและล็อกการแก้ค่า","If the .xdf does not match the .bin, the app warns you and locks editing"],
+["ระบบเข้าโหมดกู้การอัดไฟล์ (Recovery Flash) เมื่อสายหรือสัญญาณหลุดกลางคัน","Enters Recovery Flash mode if the cable or signal drops mid-write"],
+["ปรับความเสถียรการเชื่อมต่อ Bluetooth Classic และ BLE","More stable Bluetooth Classic and BLE connections"]];
+const sec=document.createElement("section");sec.className="news";
+sec.innerHTML=`<h2>${both("มีอะไรใหม่ v5.14.0","What’s new in v5.14.0")}</h2><p>${both("MUNHOM Android · 28 ธ.ค. 2026 · v5.9 – v5.14","MUNHOM Android · 28 Dec 2026 · v5.9 – v5.14")}</p><ul>${items.map(i=>`<li>${both(i[0],i[1])}</li>`).join("")}</ul>`;
+before.before(sec);
+const css=document.createElement("style");css.textContent=`.news{max-width:760px;margin:16px auto;padding:14px;border:2px solid #a23cff;border-radius:12px;background:#0a0808e6;box-shadow:0 0 16px #e6191966}
+.news h2{margin:0;font-size:1.3rem;color:#ff7b00}.news p{margin:4px 0 8px;font-size:.8rem;opacity:.75}.news ul{margin:0;padding-left:18px;line-height:1.6;font-size:.92rem}`;document.head.append(css)})();
