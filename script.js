@@ -206,3 +206,31 @@ const note=$("#download .notice");if(note)note.innerHTML=msg;
 const css=document.createElement("style");css.textContent=`.trial a.btn.fire{display:block;margin:10px 0;padding:22px 10px;text-align:center;cursor:default;font-size:clamp(1.3rem,6vw,2.4rem);font-weight:900;font-style:italic;line-height:1.5;color:#fff;border:3px solid #ff7b00;border-radius:12px;background:linear-gradient(0deg,#ff2b00,#e61919 30%,#3a0500 75%,#0a0808);background-size:100% 160%;text-shadow:0 0 4px #fff,0 -3px 8px #ffd000,0 -8px 16px #ff7b00,0 -14px 28px #e61919;animation:fire .7s ease-in-out infinite alternate}
 @keyframes fire{from{background-position:0 100%;box-shadow:0 -4px 14px #ff7b00,0 0 26px #e61919}to{background-position:0 55%;box-shadow:0 -12px 30px #ffd000,0 0 44px #ff2b00}}
 @media(prefers-reduced-motion:reduce){.trial a.btn.fire{animation:none}}`;document.head.append(css)})();
+
+// free edition button replaces the flaming "waiting" button
+(()=>{const url="https://drive.google.com/drive/folders/1_K7JPj7UiVFfVS-7eb3q_lv2P0DeA0ha";
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const a=$(".trial a.btn");if(!a)return;
+a.className="btn freebtn";a.href=url;a.target="_blank";a.rel="noopener";a.removeAttribute("aria-disabled");
+a.innerHTML=`<small>${both("เวอร์ชั่นใช้ฟรี · กดเพื่อดาวน์โหลด","Free edition · tap to download")}</small><b>MUNHOM_PRO_MAX_FREE</b>`;
+const note=$("#download .notice");if(note){const l=a.cloneNode(true);note.replaceChildren(l)}
+const css=document.createElement("style");css.textContent=`a.btn.freebtn{position:relative;overflow:hidden;display:block;width:max-content;max-width:100%;margin:10px auto;padding:12px 26px;text-align:center;border:3px solid transparent;border-radius:12px;color:#fff;background:linear-gradient(#12081a,#12081a) padding-box,linear-gradient(90deg,#a23cff,#e61919,#ff7b00,#a23cff) border-box;background-size:auto,200% 100%;animation:freeedge 2.5s linear infinite;box-shadow:0 0 16px #a23cffaa,0 0 30px #e6191955}
+a.btn.freebtn small{display:block;font-size:.8rem;margin-bottom:2px}
+a.btn.freebtn b{display:block;font-size:clamp(1rem,5.2vw,1.7rem);font-weight:900;font-style:italic;background:linear-gradient(90deg,#c77dff,#ff3b3b,#ff9a2b,#c77dff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite}
+a.btn.freebtn::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;transform:skewX(-20deg);background:#ffffff44;animation:sweep 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes freeedge{to{background-position:0 0,200% 0}}@keyframes sweep{60%,100%{left:120%}}
+@media(prefers-reduced-motion:reduce){a.btn.freebtn,a.btn.freebtn b,a.btn.freebtn::after{animation:none}}`;document.head.append(css)})();
+
+// only one download button stays on the site: the free edition under the banner
+(()=>{const keep=$(".trial a.freebtn");if(!keep)return;
+keep.closest(".trial").id="get-free";
+const tab=$('.hub-tab[data-tab="download"]'),panel=$("#download");
+if(panel){const next=[...document.querySelectorAll(".hub-tab")].find(t=>t!==tab);if(next)next.click();panel.remove()}
+if(tab)tab.remove();
+document.querySelectorAll("a,button").forEach(e=>{if(e===keep||e.closest("header,nav"))return;
+if(e.matches('[aria-disabled],a[href*="drive.google.com"],a[href$=".apk"]')||(/ดาวน์โหลด|MUNHOM_PRO_MAX_/.test(e.textContent)&&e.matches(".btn,[href='#download']")))e.remove()});
+document.querySelectorAll('a[href="#download"]').forEach(a=>a.href="#get-free");
+const p=document.createElement("p");p.className="unlock";
+p.innerHTML='<span lang="th">ต้องการตัวปลดล็อกทุกฟังก์ชัน? สั่งซื้อแล้วทางร้านจะส่งให้พร้อมไฟล์ APK ติดต่อทาง <a href="https://www.facebook.com/share/1AMzshgyHZ/" target="_blank" rel="noopener">Facebook</a> หรือ <a href="mailto:uzumymw541@gmail.com">อีเมล</a></span><span lang="en">Want every function unlocked? Order it and we will send it with the APK. Contact us on <a href="https://www.facebook.com/share/1AMzshgyHZ/" target="_blank" rel="noopener">Facebook</a> or by <a href="mailto:uzumymw541@gmail.com">email</a>.</span>';
+keep.after(p);
+const css=document.createElement("style");css.textContent=`.unlock{max-width:560px;margin:8px auto;text-align:center;font-size:.9rem}.unlock a{color:#ff9a2b;font-weight:700}`;document.head.append(css)})();
