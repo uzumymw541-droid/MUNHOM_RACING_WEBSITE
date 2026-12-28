@@ -187,3 +187,22 @@ sec.innerHTML=`<h2>${both("มีอะไรใหม่ v5.14.0","What’s new
 before.before(sec);
 const css=document.createElement("style");css.textContent=`.news{max-width:760px;margin:16px auto;padding:14px;border:2px solid #a23cff;border-radius:12px;background:#0a0808e6;box-shadow:0 0 16px #e6191966}
 .news h2{margin:0;font-size:1.3rem;color:#ff7b00}.news p{margin:4px 0 8px;font-size:.8rem;opacity:.75}.news ul{margin:0;padding-left:18px;line-height:1.6;font-size:.92rem}`;document.head.append(css)})();
+
+// new full-version slides replace every old slide
+(()=>{const g=$("#gallery"),swipe=$(".swipe");if(!g)return;
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const caps=[["หน้าปัดเรือนไมล์ดิจิทัล","Digital dashboard"],["ตารางน้ำมัน 3D","3D fuel map"],["องศาจุดระเบิด 3D","3D ignition map"],["AFR เป้าหมาย 3D","3D target AFR"],["กราฟ 3D เต็มจอ","Full-screen 3D graph"],["กราฟเส้น 2D","2D line graph"],["ตารางค่าตัวใหญ่ อ่านง่าย","Large, readable table"],["จับเวลาอัตราเร่ง","Acceleration timer"],["อ่านและลบโค้ด DTC","Read and clear DTCs"],["เทสอุปกรณ์และรีเซ็ต","Actuator test and reset"],["Virtual Dyno และการเชื่อมต่อ","Virtual Dyno and connection"]];
+const shots=["Screenshot_2026-12-28-14-45-07-63_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-47-18-38_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-47-25-54_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-46-59-92_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-47-45-53_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-47-52-92_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-48-10-95_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-45-19-16_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-45-30-94_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-48-26-45_9dde5e71932cfadb392078f30bbf8f69.jpg", "Screenshot_2026-12-28-14-48-41-26_9dde5e71932cfadb392078f30bbf8f69.jpg"];
+g.innerHTML=caps.map((c,i)=>`<figure><img src="${shots[i]}" alt="${c[1]}" loading="lazy" width="1400" height="630" style="width:100%;height:auto;cursor:zoom-in"><figcaption>${i+1}/${caps.length} · ${both(c[0],c[1])}</figcaption></figure>`).join("");
+g.querySelectorAll("img").forEach(i=>i.onclick=()=>{const z=$("#zoombox img");z.src=i.src;z.alt=i.alt;$("#zoombox").showModal()});
+if(swipe)swipe.innerHTML=both(`ปัดซ้าย-ขวาเพื่อดูครบ ${caps.length} ภาพ`,`Swipe to see all ${caps.length} images`)})();
+
+// download paused: big flaming button, no links to the download folders
+(()=>{const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const msg=both("กำลังรอให้ CEO ตื่นก่อน<br>เดี๋ยวจะมาเปิดให้ดาวน์โหลดได้นะค่ะ!!!!","Waiting for the CEO to wake up<br>Downloads will open soon!!!!");
+document.querySelectorAll('a[href*="drive.google.com/drive/folders"]').forEach(a=>{a.removeAttribute("href");a.setAttribute("aria-disabled","true")});
+const a=$(".trial a.btn");if(a){a.className="btn fire";a.innerHTML="🔥 "+msg+" 🔥"}
+const note=$("#download .notice");if(note)note.innerHTML=msg;
+const css=document.createElement("style");css.textContent=`.trial a.btn.fire{display:block;margin:10px 0;padding:22px 10px;text-align:center;cursor:default;font-size:clamp(1.3rem,6vw,2.4rem);font-weight:900;font-style:italic;line-height:1.5;color:#fff;border:3px solid #ff7b00;border-radius:12px;background:linear-gradient(0deg,#ff2b00,#e61919 30%,#3a0500 75%,#0a0808);background-size:100% 160%;text-shadow:0 0 4px #fff,0 -3px 8px #ffd000,0 -8px 16px #ff7b00,0 -14px 28px #e61919;animation:fire .7s ease-in-out infinite alternate}
+@keyframes fire{from{background-position:0 100%;box-shadow:0 -4px 14px #ff7b00,0 0 26px #e61919}to{background-position:0 55%;box-shadow:0 -12px 30px #ffd000,0 0 44px #ff2b00}}
+@media(prefers-reduced-motion:reduce){.trial a.btn.fire{animation:none}}`;document.head.append(css)})();
