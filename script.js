@@ -234,3 +234,32 @@ const p=document.createElement("p");p.className="unlock";
 p.innerHTML='<span lang="th">ต้องการตัวปลดล็อกทุกฟังก์ชัน? สั่งซื้อแล้วทางร้านจะส่งให้พร้อมไฟล์ APK ติดต่อทาง <a href="https://www.facebook.com/share/1AMzshgyHZ/" target="_blank" rel="noopener">Facebook</a> หรือ <a href="mailto:uzumymw541@gmail.com">อีเมล</a></span><span lang="en">Want every function unlocked? Order it and we will send it with the APK. Contact us on <a href="https://www.facebook.com/share/1AMzshgyHZ/" target="_blank" rel="noopener">Facebook</a> or by <a href="mailto:uzumymw541@gmail.com">email</a>.</span>';
 keep.after(p);
 const css=document.createElement("style");css.textContent=`.unlock{max-width:560px;margin:8px auto;text-align:center;font-size:.9rem}.unlock a{color:#ff9a2b;font-weight:700}`;document.head.append(css)})();
+
+// show every screenshot of the full version (all 22 files already in the repo)
+(()=>{const g=$("#gallery"),swipe=$(".swipe");if(!g)return;
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const list=`45-02-30|จับคู่ไฟล์ XDF|XDF matching
+45-07-63|หน้าปัดดิจิทัล|Digital dashboard
+45-12-36|ค่าเซ็นเซอร์สด|Live sensor data
+45-16-19|ค่าสูงสุด|Peak hold
+45-19-16|จับเวลาอัตราเร่ง|Acceleration timer
+45-30-94|อ่านโค้ด DTC|DTC scan
+45-53-28|ตารางเรียลไทม์ 8×6|Real-time 8×6 table
+46-32-53|ตารางเรียลไทม์เต็มจอ|Full-screen real-time table
+46-38-79|ข้อมูลดิบและบันทึก CSV|Raw data and CSV log
+46-59-92|AFR เป้าหมาย 3D|3D target AFR
+47-18-38|ตารางน้ำมัน 3D|3D fuel map
+47-25-54|องศาจุดระเบิด 3D|3D ignition map
+47-30-77|ตารางค่าเต็มจอ|Full-screen table
+47-39-81|กราฟ 3D|3D graph
+47-45-53|กราฟ 3D เต็มจอ|Full-screen 3D graph
+47-52-92|กราฟเส้น 2D|2D line graph
+48-10-95|ตารางตัวใหญ่ อ่านง่าย|Large, readable table
+48-26-45|เทสอุปกรณ์และรีเซ็ต|Actuator test and reset
+48-30-26|Virtual Dyno|Virtual Dyno
+48-41-26|จัดการการเชื่อมต่อ|Connection panel
+48-46-20|ตั้งค่าหน้าจอ|Display settings
+50-17-51|คลังไฟล์ .bin / .xdf|.bin / .xdf library`.split("\n").map(l=>l.split("|"));
+g.innerHTML=list.map(([t,th,en],i)=>`<figure><img src="Screenshot_2026-12-28-14-${t}_9dde5e71932cfadb392078f30bbf8f69.jpg" alt="${en}" loading="lazy" width="1400" height="630" style="width:100%;height:auto;cursor:zoom-in"><figcaption>${i+1}/${list.length} · ${both(th,en)}</figcaption></figure>`).join("");
+g.querySelectorAll("img").forEach(i=>i.onclick=()=>{const z=$("#zoombox img");z.src=i.src;z.alt=i.alt;$("#zoombox").showModal()});
+if(swipe)swipe.innerHTML=both(`ปัดซ้าย-ขวาเพื่อดูครบ ${list.length} ภาพ`,`Swipe to see all ${list.length} images`)})();
