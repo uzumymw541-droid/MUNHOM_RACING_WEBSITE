@@ -269,3 +269,9 @@ if(swipe)swipe.innerHTML=both(`ปัดซ้าย-ขวาเพื่อด
 const f=$("#features");if(f&&!f.textContent.trim()&&!f.querySelector("img,video,a,button"))f.classList.add("empty");
 const css=document.createElement("style");css.textContent=`#features.empty{padding:0;margin:0;min-height:0;border:0}
 .showcase{padding-bottom:0;margin-bottom:0}#get-free{padding-top:8px;margin-top:0}#get-free>p:empty{display:none}`;document.head.append(css)})();
+
+// XDF unlock link: move it under the download area and point it at the workspace page
+(()=>{const box=$(".xdfbox"),trial=$("#get-free");if(!box||!trial)return;
+box.href="https://xdf-utils.com/workspace";box.classList.add("wide");
+box.closest("#products")?.classList.remove("has-xdf");trial.after(box);
+const css=document.createElement("style");css.textContent=`.xdfbox.wide{max-width:560px;margin:12px auto}`;document.head.append(css)})();
