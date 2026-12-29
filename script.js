@@ -284,3 +284,58 @@ v.innerHTML=`<video autoplay muted loop playsinline controls preload="metadata" 
 v.querySelector("video").onerror=()=>{v.hidden=true};
 trial.before(v);
 const css=document.createElement("style");css.textContent=`.promo2{margin:16px;text-align:center}.promo2 video{width:100%;max-width:760px;height:auto;border-radius:8px}.promo2 figcaption{margin-top:6px;font-weight:600}`;document.head.append(css)})();
+
+// new wireless bundle section: remove old wireless-box/cable promo, add 6,900-baht combo + comparison + solo box
+(()=>{document.querySelector("#software-suite .preorder")?.remove();
+document.querySelector("#software-suite .sw-grid")?.querySelectorAll('img[src*="wireless-kline-pro"],img[alt*="K-LINE"],img[alt*="K-Line"]').forEach(img=>img.closest("article,figure")?.remove());
+const after=$("#software-suite");if(!after)return;
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const fb="https://www.facebook.com/share/1AMzshgyHZ/",mail="mailto:uzumymw541@gmail.com";
+const order=label=>`<a class="btn ord" href="${fb}" target="_blank" rel="noopener">Facebook</a><a class="btn ord" href="${mail}">${both("อีเมล","Email")}</a>`;
+const sec=document.createElement("section");sec.id="wireless-bundle";
+sec.innerHTML=`
+<h2>${both("ชุดคู่หูจูนไร้สายเต็มระบบ","Full wireless tuning bundle")}</h2>
+<p class="tag">${both("Software + Hardware Bundle · MUNHOM ECU TUNER PRO MAX × MUNHOM Wireless K-Line Pro","Software + Hardware Bundle · MUNHOM ECU TUNER PRO MAX × MUNHOM Wireless K-Line Pro")}</p>
+<figure class="wb-banner"><img src="bundle-promo.webp" alt="MUNHOM wireless tuning bundle, 6,900 baht" loading="lazy"></figure>
+<ul class="wb-points">
+<li>${both("Bluetooth 5.3 เชื่อมต่อไว สัญญาณเดียว","Bluetooth 5.3, fast single-channel sync")}</li>
+<li>${both("ปลั๊กตรงรุ่น Honda 4-PIN DLC เสียบใช้งานได้ทันที","Honda 4-PIN DLC plug, plug and play")}</li>
+<li>${both("แบตเตอรี่ 800mAh ในตัว แจ้งเตือน % แบตบนหน้าจอมือถือ","Built-in 800mAh battery, shows % on your phone")}</li>
+<li>${both("อัดไฟล์ไร้สายความเร็วสูง 5–20 วินาที (Turbo Flash)","Fast wireless flashing, 5–20 seconds (Turbo Flash)")}</li>
+</ul>
+<p class="wb-price">${both("ราคาโปรโมชันชุดคู่ ","Bundle price ")}<strong>6,900 ${both("บาท (ตลอดชีพ)","baht (lifetime)")}</strong></p>
+<div class="wb-cta">${order()}</div>
+<figure class="wb-compare"><img src="compare-3900-6900.webp" alt="Compare 3,900 baht software only vs 6,900 baht bundle" loading="lazy"></figure>
+<article class="wb-solo">
+<figure><img src="solo-promo.webp" alt="MUNHOM Wireless K-Line Pro, Honda 4-PIN, Bluetooth 5.3" loading="lazy"></figure>
+<div><h3>${both("กล่องจูนไร้สายเดี่ยว","Standalone wireless box")}</h3>
+<p>MUNHOM Wireless K-Line Pro</p>
+<ul>
+<li>${both("Bluetooth 5.3","Bluetooth 5.3")}</li>
+<li>${both("ปลั๊ก Honda 4-PIN","Honda 4-PIN plug")}</li>
+<li>${both("แบต 800mAh แจ้ง % บนมือถือ","800mAh battery, shows % on phone")}</li>
+<li>${both("อัดไฟ 5–20 วินาที","Flashing in 5–20 seconds")}</li>
+</ul>
+<div class="wb-cta">${order()}</div></div>
+</article>`;
+after.after(sec);
+const css=document.createElement("style");css.textContent=`
+#wireless-bundle{max-width:900px;margin:24px auto;padding:0 12px}
+#wireless-bundle h2{color:#ff7b00;font-size:1.3rem;margin:0 0 2px;text-align:center}
+#wireless-bundle .tag{text-align:center;font-size:.8rem;opacity:.8;margin:0 0 10px}
+#wireless-bundle img{width:100%;height:auto;border-radius:10px;display:block}
+#wireless-bundle .wb-banner{margin:0 0 10px;box-shadow:0 0 18px #e6191966}
+#wireless-bundle .wb-points{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;font-size:.88rem}
+#wireless-bundle .wb-points li{border:1px solid #ffffff22;border-radius:8px;padding:8px 10px;background:#0a0808}
+#wireless-bundle .wb-price{text-align:center;font-size:1rem;margin:4px 0}
+#wireless-bundle .wb-price strong{color:#ffd36b;font-size:1.3rem}
+#wireless-bundle .wb-cta{display:flex;gap:10px;justify-content:center;margin:8px 0 18px;flex-wrap:wrap}
+#wireless-bundle .btn.ord{padding:8px 20px;border-radius:8px;font-weight:700;text-decoration:none;color:#fff}
+#wireless-bundle .btn.ord:first-child{background:#1877f2}#wireless-bundle .btn.ord:last-child{background:#22a559}
+#wireless-bundle .wb-compare{margin:0 0 22px}
+#wireless-bundle .wb-solo{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:16px;align-items:center;border-top:1px solid #ffffff22;padding-top:18px}
+#wireless-bundle .wb-solo h3{margin:0 0 2px;font-size:1.05rem}
+#wireless-bundle .wb-solo p{margin:0 0 6px;opacity:.8;font-size:.85rem}
+#wireless-bundle .wb-solo ul{margin:0 0 10px;padding-left:18px;font-size:.88rem;line-height:1.5}
+@media(max-width:560px){#wireless-bundle .wb-solo{grid-template-columns:1fr}}`;
+document.head.append(css)})();
