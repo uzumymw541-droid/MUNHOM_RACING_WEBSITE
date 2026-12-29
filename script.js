@@ -275,3 +275,12 @@ const css=document.createElement("style");css.textContent=`#features.empty{paddi
 box.href="https://xdf-utils.com/workspace";box.classList.add("wide");
 box.closest("#products")?.classList.remove("has-xdf");trial.after(box);
 const css=document.createElement("style");css.textContent=`.xdfbox.wide{max-width:560px;margin:12px auto}`;document.head.append(css)})();
+
+// promo video after the 22-photo slider, before the free-download button
+(()=>{const g=$("#gallery"),trial=$("#get-free");if(!g||!trial)return;
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const v=document.createElement("figure");v.className="promo2";
+v.innerHTML=`<video autoplay muted loop playsinline controls preload="metadata" src="promo2.mp4"></video><figcaption>${both("คลิปตัวอย่างการใช้งาน","Demo clip")}</figcaption>`;
+v.querySelector("video").onerror=()=>{v.hidden=true};
+trial.before(v);
+const css=document.createElement("style");css.textContent=`.promo2{margin:16px;text-align:center}.promo2 video{width:100%;max-width:760px;height:auto;border-radius:8px}.promo2 figcaption{margin-top:6px;font-weight:600}`;document.head.append(css)})();
