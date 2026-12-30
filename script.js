@@ -440,3 +440,30 @@ if(cfg==="vi"){root.lang="vi";
 html[lang="vi"] .btn,html[lang="vi"] button,html[lang="vi"] a.btn{white-space:normal;padding-left:.8em;padding-right:.8em;letter-spacing:0;font-size:.95em}
 html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.35;letter-spacing:0}`;document.head.append(css);
 }})();
+
+// ---- VN follow-up: Yamaha card feature text in 3 languages, toggle label fix, remaining Thai strings ----
+(()=>{const root=document.documentElement;
+const style=document.createElement("style");style.textContent=`#lang span{display:inline!important}`;document.head.append(style);
+const T={th:"จูนไร้สายบน Android ครบจบในแอปเดียว ตั้งแต่ Grand Filano, Aerox, NMAX ไปจนถึง XMAX 300 / 350 มีไฟล์แท้ในตัว ไม่ต้องเสี่ยงดูดไฟล์ อัดไวใน 20 วินาที!",
+en:"All-in-one wireless Android tuning from Grand Filano, Aerox, NMAX up to XMAX 300 / 350. Built-in genuine stock files—no risky ECU reading required, fast flashing in 20 seconds!",
+vi:"Canh chỉnh không dây trên Android trọn gói trong một ứng dụng, từ Grande (Grand Filano), NVX (Aerox), NMAX đến XMAX 300 / 350. Tích hợp sẵn file zin chính hãng, không cần đọc file rủi ro, nạp siêu tốc chỉ 20 giây!"};
+const card=[...document.querySelectorAll("article")].find(a=>/YAMAHA PRO MAX/i.test(a.textContent));
+if(card&&!card.querySelector(".yfeat")){const p=document.createElement("p");p.className="yfeat";
+p.innerHTML=`<span lang="th">${T.th}</span><span lang="en">${T.en}</span><span lang="vi">${T.vi}</span>`;
+(card.querySelector("details")||card).append(p);
+const c2=document.createElement("style");c2.textContent=`.yfeat{font-size:.85rem;line-height:1.5;margin:8px 0 0;color:#e8f7ff}`;document.head.append(c2)}
+const VI2={"Yêu cầu":"Yêu cầu","ดูรายละเอียด":"Xem chi tiết","เร็วๆ นี้ (COMING SOON)":"Sắp ra mắt (COMING SOON)","เร็วๆ นี้":"Sắp ra mắt",
+"ขอคีย์ / ซื้อคีย์":"Yêu cầu Key / Mua Key","Dịch vụRemapหน้าร้าน":"Dịch vụ Remap tại cửa hàng","คำถามที่พบบ่อย":"Câu hỏi thường gặp",
+"ชื่อ":"Họ tên","รุ่นรถ":"Dòng xe","รหัสประจำเครื่อง":"Mã thiết bị","รุ่นแอป":"Phiên bản ứng dụng","เตรียมคำสั่งซื้อ":"Chuẩn bị đơn hàng",
+"ห้ามแจกจ่ายหรือขายต่อคีย์":"Không phát tán hoặc bán lại key","กรุณาเก็บคีย์ไว้ให้ดี":"Vui lòng giữ key cẩn thận","ผู้มีคีย์อัปเดตเวอร์ชันใหม่ได้ฟรีตลอดชีพ":"Người có key được cập nhật phiên bản mới miễn phí trọn đời",
+"สั่งซื้อรหัสเปิดใช้งาน":"Đặt mua mã kích hoạt","ช่วยเหลือ":"Trợ giúp","ความเป็นส่วนตัว":"Quyền riêng tư","ข้อกำหนด":"Điều khoản",
+"Remapกล่อง ECU":"Remap hộp ECU","จูนกล่อง API":"Nạp API hộp ECU","ปลดรอบ":"Mở giới hạn vòng tua","เดินหอบ":"Chỉnh chạy không tải","เพิ่มไฟ":"Tăng lửa","เพิ่มน้ำมัน":"Tăng xăng","ยิงไฟท่อ":"Bắn lửa xả","เช็กโค้ด":"Kiểm tra mã lỗi","ลบโค้ด":"Xóa mã lỗi",
+"Có gì mới":"Có gì mới","Phiên bản mới đang đến":"Phiên bản mới đang đến"};
+const keys=Object.keys(VI2).sort((a,b)=>b.length-a.length);
+const tr=t=>{for(const k of keys)t=t.split(k).join(VI2[k]);return t};
+if(root.lang==="vi"||(()=>{try{return localStorage.getItem("lang")==="vi"}catch{return false}})()){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const todo=[];
+ while((n=w.nextNode())){if(/[ก-๙]/.test(n.data)&&!n.parentElement.closest("script,style,#lang"))todo.push(n)}
+ todo.forEach(x=>{x.data=tr(x.data)});
+ document.querySelectorAll("button,a,input,label,summary,h2,h3,h4,p,li").forEach(el=>{if(/[ก-๙]/.test(el.getAttribute("placeholder")||""))el.setAttribute("placeholder",tr(el.getAttribute("placeholder")))});
+}})();
