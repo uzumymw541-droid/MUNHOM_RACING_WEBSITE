@@ -378,6 +378,10 @@ const css=document.createElement("style");css.textContent=`.wb-caps{max-width:72
 const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
 const before=$("#software-suite");if(before&&!$("#req-note")){
 const p=document.createElement("p");p.id="req-note";
-p.innerHTML=both("รองรับ Android 12 ขึ้นไป · RAM 6 GB","Supports Android 12 and up · 6 GB RAM");
+p.innerHTML=both("Android 12 ขึ้นไป · RAM 6 GB","Android 12 and up · 6 GB RAM");
 before.before(p);
-const css=document.createElement("style");css.textContent=`#req-note{text-align:center;font-weight:700;color:#ffd36b;margin:10px 0}`;document.head.append(css)}})();
+const css=document.createElement("style");css.textContent=`#req-note{text-align:center;margin:10px 0;font-size:clamp(1.1rem,4.5vw,1.6rem);font-weight:900;font-style:italic;letter-spacing:.02em;
+background:linear-gradient(100deg,#111 0 15%,#ff7b00 15% 45%,#a23cff 45% 70%,#111 70%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+text-shadow:0 0 14px #ff7b0055;animation:reqshine 3s linear infinite}
+@keyframes reqshine{to{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){#req-note{animation:none}}`;document.head.append(css)}})();
