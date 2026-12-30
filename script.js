@@ -372,3 +372,12 @@ box.innerHTML=`<h4>${both("ความสามารถเด่นของ�
 anchor.after(box);
 const css=document.createElement("style");css.textContent=`.wb-caps{max-width:720px;margin:14px auto 22px;padding:12px 14px;border:1px solid #ffffff22;border-radius:10px;background:#0a0808}
 .wb-caps h4{margin:0 0 6px;color:#ff7b00;font-size:1rem}.wb-caps ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.6}`;document.head.append(css)})();
+
+// remove the "ข้อมูลแอป" toggle button, add Android/RAM requirement note above the software suite
+(()=>{document.querySelectorAll("[data-open]").forEach(b=>{if(/ข้อมูลแอป/.test(b.textContent))b.remove()});
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const before=$("#software-suite");if(before&&!$("#req-note")){
+const p=document.createElement("p");p.id="req-note";
+p.innerHTML=both("รองรับ Android 12 ขึ้นไป · RAM 6 GB","Supports Android 12 and up · 6 GB RAM");
+before.before(p);
+const css=document.createElement("style");css.textContent=`#req-note{text-align:center;font-weight:700;color:#ffd36b;margin:10px 0}`;document.head.append(css)}})();
