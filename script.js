@@ -467,3 +467,8 @@ if(root.lang==="vi"||(()=>{try{return localStorage.getItem("lang")==="vi"}catch{
  todo.forEach(x=>{x.data=tr(x.data)});
  document.querySelectorAll("button,a,input,label,summary,h2,h3,h4,p,li").forEach(el=>{if(/[ก-๙]/.test(el.getAttribute("placeholder")||""))el.setAttribute("placeholder",tr(el.getAttribute("placeholder")))});
 }})();
+
+// add the FTDI high-speed flashing guide as a third slide in the bundle swiper
+(()=>{const track=document.querySelector("#wireless-bundle .wb-track");if(!track||track.querySelector('img[src="guide-flash.webp"]'))return;
+const f=document.createElement("figure");f.innerHTML='<img src="guide-flash.webp" alt="FTDI high-speed flashing guide" loading="lazy">';track.append(f);
+const dots=document.querySelector("#wireless-bundle .wb-dots");if(dots){const s=document.createElement("span");dots.append(s)}})();
