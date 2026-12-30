@@ -296,7 +296,7 @@ const sec=document.createElement("section");sec.id="wireless-bundle";
 sec.innerHTML=`
 <h2>${both("ชุดคู่หูจูนไร้สายเต็มระบบ","Full wireless tuning bundle")}</h2>
 <p class="tag">${both("Software + Hardware Bundle · MUNHOM ECU TUNER PRO MAX × MUNHOM Wireless K-Line Pro","Software + Hardware Bundle · MUNHOM ECU TUNER PRO MAX × MUNHOM Wireless K-Line Pro")}</p>
-<figure class="wb-banner"><img src="bundle-promo.webp" alt="MUNHOM wireless tuning bundle, 6,900 baht" loading="lazy"></figure>
+<figure class="wb-banner"><img src="bundle-promo2.webp" alt="MUNHOM wireless tuning bundle, 6,900 baht" loading="lazy"></figure>
 <ul class="wb-points">
 <li>${both("Bluetooth 5.3 เชื่อมต่อไว สัญญาณเดียว","Bluetooth 5.3, fast single-channel sync")}</li>
 <li>${both("ปลั๊กตรงรุ่น Honda 4-PIN DLC เสียบใช้งานได้ทันที","Honda 4-PIN DLC plug, plug and play")}</li>
@@ -339,3 +339,6 @@ const css=document.createElement("style");css.textContent=`
 #wireless-bundle .wb-solo ul{margin:0 0 10px;padding-left:18px;font-size:.88rem;line-height:1.5}
 @media(max-width:560px){#wireless-bundle .wb-solo{grid-template-columns:1fr}}`;
 document.head.append(css)})();
+
+// remove the BIN Editor Pro product card
+document.querySelectorAll("#software-suite .sw-grid>*").forEach(c=>{if(/BIN EDITOR PRO/i.test((c.querySelector("h3,h4")||c).textContent)&&!/TUNER PRO MAX/i.test((c.querySelector("h3,h4")||c).textContent))c.remove()});
