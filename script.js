@@ -385,3 +385,58 @@ background:linear-gradient(100deg,#111 0 15%,#ff7b00 15% 45%,#a23cff 45% 70%,#11
 text-shadow:0 0 14px #ff7b0055;animation:reqshine 3s linear infinite}
 @keyframes reqshine{to{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){#req-note{animation:none}}`;document.head.append(css)}})();
+
+// ---- Vietnamese (VN): cycle ไทย → EN → VN; VN text is applied from a dictionary and remembered in localStorage ----
+(()=>{const VI={
+"ความสามารถแอป":"Tính năng ứng dụng","สินค้าพรีออเดอร์":"Sản phẩm đặt trước","ดาวน์โหลด":"Tải xuống","บริการ":"Dịch vụ","เช็กพัสดุ":"Tra cứu vận đơn","อีเมล":"Email","ติดต่อ":"Liên hệ",
+"ซอฟต์แวร์หลักของร้าน":"Phần mềm chính của cửa hàng","ชุดคู่หูจูนไร้สายเต็มระบบ":"Bộ đôi nạp không dây trọn gói","กล่องจูนไร้สายเดี่ยว":"Hộp nạp không dây đơn",
+"ราคาโปรโมชันชุดคู่":"Giá khuyến mãi bộ đôi","ตลอดชีพ":"vĩnh viễn","บาท":"baht",
+"อัดไฟล์ความเร็วสูง 5–20 วินาที":"Nạp file tốc độ cao 5–20 giây","อัดไฟล์ไร้สายความเร็วสูง 5–20 วินาที (Turbo Flash)":"Nạp file không dây tốc độ cao 5–20 giây (Turbo Flash)",
+"อัดไฟล์":"Nạp file","อัดไฟ":"Nạp","รีแมพ":"Remap","กล่องจูนไร้สาย":"Bộ nạp không dây","คีย์ตลอดชีพ":"Key vĩnh viễn",
+"ตารางน้ำมัน 3D":"Bản đồ xăng 3D","องศาจุดระเบิด 3D":"Góc đánh lửa 3D","ตารางน้ำมัน":"Bản đồ xăng","ไฟจุดระเบิด":"Đánh lửa",
+"หน้าปัดเรือนไมล์ดิจิทัล 60 FPS":"Đồng hồ kỹ thuật số 60 FPS","หน้าปัดดิจิทัล":"Đồng hồ kỹ thuật số","ตารางตัวใหญ่ อ่านง่าย":"Bảng số lớn, dễ đọc",
+"จับเวลาอัตราเร่ง":"Đo thời gian tăng tốc","อ่านและลบโค้ด DTC":"Đọc và xóa mã DTC","เทสอุปกรณ์และรีเซ็ต":"Kiểm tra thiết bị và reset",
+"ปัดซ้าย-ขวาเพื่อดูครบ":"Vuốt trái-phải để xem đủ","ภาพ":"ảnh",
+"เชื่อมต่อได้ 3 ทาง":"Kết nối được 3 cách","อ่านค่าเซ็นเซอร์เรียลไทม์":"Đọc cảm biến thời gian thực","Virtual Dyno วัดแรงม้าแบบเสมือน":"Virtual Dyno đo công suất ảo",
+"ความสามารถเด่นของแอป":"Tính năng nổi bật của ứng dụng",
+"Bluetooth 5.3 เชื่อมต่อไว สัญญาณเดียว":"Bluetooth 5.3, kết nối nhanh một kênh",
+"ปลั๊กตรงรุ่น Honda 4-PIN DLC เสียบใช้งานได้ทันที":"Đầu cắm đúng dòng Honda 4-PIN DLC, cắm là dùng",
+"แบตเตอรี่ 800mAh ในตัว แจ้งเตือน % แบตบนหน้าจอมือถือ":"Pin 800mAh tích hợp, báo % pin trên màn hình điện thoại",
+"ปลั๊ก Honda 4-PIN":"Đầu cắm Honda 4-PIN","แบต 800mAh แจ้ง % บนมือถือ":"Pin 800mAh báo % trên điện thoại","อัดไฟ 5–20 วินาที":"Nạp file 5–20 giây",
+"รองรับ":"Hỗ trợ","อุปกรณ์ที่รองรับ":"Thiết bị hỗ trợ","ฟังก์ชันที่รองรับ":"Chức năng hỗ trợ","สเปคเครื่องที่ใช้งาน":"Cấu hình thiết bị yêu cầu",
+"ขั้นต่ำ":"Tối thiểu","แนะนำ":"Khuyến nghị","คู่มือและรายละเอียดครบวงจรของแอป":"Hướng dẫn và chi tiết đầy đủ của ứng dụng",
+"หลักการทำงาน":"Nguyên lý hoạt động","ข้อควรระวังสำคัญ":"Lưu ý quan trọng","หมายเหตุคลังไฟล์เดิมในแอป":"Ghi chú thư viện file gốc trong ứng dụng",
+"เวอร์ชันใช้ฟรี":"Phiên bản miễn phí","กดเพื่อดาวน์โหลด":"Nhấn để tải xuống","ต้องการตัวปลดล็อกทุกฟังก์ชัน?":"Cần khóa mở toàn bộ chức năng?",
+"สั่งซื้อแล้วทางร้านจะส่งให้พร้อมไฟล์ APK":"Sau khi đặt mua, cửa hàng sẽ gửi kèm file APK","ติดต่อทาง":"Liên hệ qua",
+"มีอะไรใหม่":"Có gì mới","เวอร์ชั่นใหม่กำลังมา":"Phiên bản mới đang đến","ตัวเต็มตัว":"Bản đầy đủ",
+"เชื่อมต่อได้ 3 ทาง: USB OTG, Bluetooth, Wi-Fi":"Kết nối 3 cách: USB OTG, Bluetooth, Wi-Fi",
+"Android 12 ขึ้นไป · RAM 6 GB":"Android 12 trở lên · RAM 6 GB",
+"ศูนย์บริการลูกค้า":"Trung tâm hỗ trợ khách hàng","กำลังรอให้ CEO ตื่นก่อน":"Đang chờ CEO thức dậy",
+"ตรวจสอบพัสดุ":"Tra cứu vận đơn","เลขพัสดุ":"Mã vận đơn","กรุณากรอกเลขพัสดุ":"Vui lòng nhập mã vận đơn",
+"ปลดล็อกไฟล์ XDF":"Mở khóa file XDF","เว็บภายนอก":"Trang ngoài","ใช้กับไฟล์ของคุณเองหรือที่ได้รับอนุญาตเท่านั้น":"Chỉ dùng với file của bạn hoặc file được cấp phép",
+"สนับสนุนค่ากาแฟ":"Ủng hộ tiền cà phê","ชื่อบัญชี":"Tên tài khoản","ช่องทางติดต่อ":"Kênh liên hệ","ที่อยู่ร้าน":"Địa chỉ cửa hàng",
+"MUNHOM RACING":"MUNHOM RACING","MUNHOM ECU TUNER PRO MAX":"MUNHOM ECU TUNER PRO MAX","MUNHOM YAMAHA PRO MAX":"MUNHOM YAMAHA PRO MAX","MUNHOM WIRELESS K-LINE PRO":"MUNHOM WIRELESS K-LINE PRO"};
+const keys=Object.keys(VI).sort((a,b)=>b.length-a.length);
+const tr=t=>{for(const k of keys)t=t.split(k).join(VI[k]);return t};
+const hasTh=/[ก-๙]/;
+const cfg=(()=>{try{return localStorage.getItem("lang")}catch{return null}})();
+// button: cycle th → en → vi → th
+const btn=$("#lang");
+if(btn){btn.onclick=e=>{e.stopImmediatePropagation();e.preventDefault();
+ const cur=root.lang;const next=cur==="th"?"en":cur==="en"?"vi":"th";
+ try{localStorage.setItem("lang",next)}catch{}
+ if(next==="vi"||cfg==="vi"){location.reload();return}
+ root.lang=next;$("#result")&&($("#result").hidden=true)};
+ btn.innerHTML='<span lang="th">ไทย</span> / <span lang="en">EN</span> / <span lang="vi">VN</span>'}
+if(cfg==="vi"){root.lang="vi";
+ // rewrite each Thai/English text pair into Vietnamese, then keep the whole page translated
+ document.querySelectorAll("span[lang='th']").forEach(s=>{const h=s.parentElement;if(!h||h.dataset.vi)return;
+   const t=s.textContent.trim();if(!t)return;h.dataset.vi="1";s.replaceWith(document.createTextNode(tr(t)));
+   h.querySelectorAll(":scope>span[lang='en']").forEach(x=>x.remove())});
+ const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const todo=[];
+ while((n=walk.nextNode())){if(hasTh.test(n.data)&&!n.parentElement.closest("script,style"))todo.push(n)}
+ todo.forEach(x=>{x.data=tr(x.data)});
+ const css=document.createElement("style");css.textContent=`html[lang="vi"] body,html[lang="vi"] button,html[lang="vi"] a{font-family:system-ui,"Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif;line-height:1.55;overflow-wrap:anywhere;word-break:normal}
+html[lang="vi"] .btn,html[lang="vi"] button,html[lang="vi"] a.btn{white-space:normal;padding-left:.8em;padding-right:.8em;letter-spacing:0;font-size:.95em}
+html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{line-height:1.35;letter-spacing:0}`;document.head.append(css);
+}})();
