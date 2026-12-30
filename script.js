@@ -472,3 +472,16 @@ if(root.lang==="vi"||(()=>{try{return localStorage.getItem("lang")==="vi"}catch{
 (()=>{const track=document.querySelector("#wireless-bundle .wb-track");if(!track||track.querySelector('img[src="guide-flash.webp"]'))return;
 const f=document.createElement("figure");f.innerHTML='<img src="guide-flash.webp" alt="FTDI high-speed flashing guide" loading="lazy">';track.append(f);
 const dots=document.querySelector("#wireless-bundle .wb-dots");if(dots){const s=document.createElement("span");dots.append(s)}})();
+
+// full-version teaser button above the what's-new box: matte colours, shimmer, not clickable yet
+(()=>{const news=document.querySelector("section.news");if(!news||document.getElementById("full-soon"))return;
+const both=(th,en,vi)=>`<span lang="th">${th}</span><span lang="en">${en}</span><span lang="vi">${vi}</span>`;
+const d=document.createElement("div");d.id="full-soon";
+d.innerHTML=`<span class="fs-btn" aria-disabled="true"><b>${both("ดาวน์โหลดตัวเต็ม","Full version download","Tải bản đầy đủ")}</b><small>${both("เร็วๆ นี้ · ทดลองใช้เร็วๆ นี้","Coming soon · free trial soon","Sắp ra mắt · dùng thử sớm")}</small></span>`;
+news.before(d);
+const css=document.createElement("style");css.textContent=`#full-soon{text-align:center;margin:14px 0}
+#full-soon .fs-btn{display:inline-block;min-width:min(88%,460px);padding:12px 18px;border-radius:10px;cursor:default;color:#c9c3c3;background:linear-gradient(100deg,#1a1717 0 40%,#2b2424 50%,#1a1717 60%) 0 0/250% 100%,#141010;border:1px solid #5a4d4d;box-shadow:inset 0 0 0 1px #0006;position:relative;overflow:hidden;animation:fsshine 3.2s linear infinite}
+#full-soon b{display:block;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;font-weight:800}
+#full-soon small{display:block;font-size:.78rem;opacity:.75;margin-top:2px}
+@keyframes fsshine{from{background-position:120% 0,0 0}to{background-position:-120% 0,0 0}}
+@media(prefers-reduced-motion:reduce){#full-soon .fs-btn{animation:none}}`;document.head.append(css)})();
