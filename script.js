@@ -342,3 +342,33 @@ document.head.append(css)})();
 
 // remove the BIN Editor Pro product card
 document.querySelectorAll("#software-suite .sw-grid>*").forEach(c=>{if(/BIN EDITOR PRO/i.test((c.querySelector("h3,h4")||c).textContent)&&!/TUNER PRO MAX/i.test((c.querySelector("h3,h4")||c).textContent))c.remove()});
+
+// turn the comparison image into a 2-slide swiper (comparison + USB chip matrix), and swap the note for a feature highlight list
+(()=>{const img=$("#wireless-bundle .wb-compare img");if(!img)return;
+const fig=img.closest("figure");
+fig.outerHTML=`<div class="wb-swipe"><div class="wb-track">
+<figure><img src="compare-3900-6900.webp" alt="Compare 3,900 baht software only vs 6,900 baht bundle" loading="lazy"></figure>
+<figure><img src="chip-matrix2.webp" alt="USB chip capability matrix" loading="lazy"></figure>
+</div><div class="wb-dots"><span></span><span></span></div></div>`;
+const track=$("#wireless-bundle .wb-track"),dots=[...document.querySelectorAll("#wireless-bundle .wb-dots span")];
+track.addEventListener("scroll",()=>{const i=Math.round(track.scrollLeft/track.clientWidth);dots.forEach((d,n)=>d.classList.toggle("on",n===i))},{passive:true});
+dots[0]?.classList.add("on");
+const css=document.createElement("style");css.textContent=`.wb-swipe{margin:0 0 22px}.wb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:10px}
+.wb-track figure{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.wb-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}.wb-dots span{width:7px;height:7px;border-radius:50%;background:#ffffff44}.wb-dots span.on{background:#ff7b00}`;document.head.append(css)})();
+
+(()=>{const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+document.querySelectorAll("#wireless-bundle blockquote,#wireless-bundle .wb-note").forEach(e=>e.remove());
+document.querySelectorAll("#wireless-bundle p").forEach(p=>{if(/บลูทูธ K-Line ทั่วไป/.test(p.textContent))p.remove()});
+const anchor=$("#wireless-bundle .wb-cta");if(!anchor)return;
+const items=[["เชื่อมต่อได้ 3 ทาง USB OTG, Bluetooth, Wi-Fi","Connects via USB OTG, Bluetooth, or Wi-Fi"],
+["อ่านค่าเซ็นเซอร์เรียลไทม์ พร้อมกราฟ 3D","Real-time sensor data with 3D graphs"],
+["อ่านและลบโค้ด DTC ในตัว","Built-in DTC read and clear"],
+["เทสอุปกรณ์และรีเซ็ตระบบ (Actuator test & Reset)","Actuator test and system reset"],
+["Virtual Dyno วัดแรงม้าแบบเสมือน","Virtual Dyno horsepower estimate"],
+["อัดไฟล์ ECU ความเร็วสูง 5–20 วินาที","High-speed ECU flashing in 5–20 seconds"]];
+const box=document.createElement("div");box.className="wb-caps";
+box.innerHTML=`<h4>${both("ความสามารถเด่นของแอป","Key app capabilities")}</h4><ul>${items.map(i=>`<li>${both(i[0],i[1])}</li>`).join("")}</ul>`;
+anchor.after(box);
+const css=document.createElement("style");css.textContent=`.wb-caps{max-width:720px;margin:14px auto 22px;padding:12px 14px;border:1px solid #ffffff22;border-radius:10px;background:#0a0808}
+.wb-caps h4{margin:0 0 6px;color:#ff7b00;font-size:1rem}.wb-caps ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.6}`;document.head.append(css)})();
