@@ -485,3 +485,31 @@ const css=document.createElement("style");css.textContent=`#full-soon{text-align
 #full-soon small{display:block;font-size:.78rem;opacity:.75;margin-top:2px}
 @keyframes fsshine{from{background-position:120% 0,0 0}to{background-position:-120% 0,0 0}}
 @media(prefers-reduced-motion:reduce){#full-soon .fs-btn{animation:none}}`;document.head.append(css)})();
+
+// full-version teaser: show only the app name (matte, shimmer), no extra labels
+(()=>{const box=document.getElementById("full-soon");if(!box)return;
+box.innerHTML='<span class="fs-btn" aria-disabled="true"><b>MUNHOM_PRO_MAX_FULL</b></span>';
+const css=document.createElement("style");css.textContent=`#full-soon .fs-btn b{display:block;font-size:clamp(1.05rem,4.8vw,1.5rem);font-style:italic;font-weight:900;letter-spacing:.02em;text-transform:none;color:transparent;background:linear-gradient(100deg,#6b6161 0 40%,#d9d2d2 50%,#6b6161 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text}
+#full-soon .fs-btn{padding:14px 18px}`;document.head.append(css)})();
+
+// mascot placements: one sticker beside each guide/section, sized small and consistent
+(()=>{const M=[
+ ["mascot/01_hello_welcome_HD.webp","hello",   ()=>document.querySelector(".hero, header, main > section:first-of-type"),"after"],
+ ["mascot/14_download_HD.webp","download",     ()=>document.getElementById("get-free"),"before"],
+ ["mascot/02_tuning_ecu_mapping_HD.webp","tune",()=>document.querySelector("#software-suite"),"before"],
+ ["mascot/16_checklist_done_HD.webp","check",  ()=>document.querySelector(".wb-caps"),"after"],
+ ["mascot/19_shopping_orders_HD.webp","order", ()=>document.querySelector("#wireless-bundle .wb-cta"),"after"],
+ ["mascot/17_warning_alert_HD.webp","warn",   ()=>document.querySelector("#req-note")||document.querySelector("section.news"),"before"],
+ ["mascot/21_ecu_tuning_laptop_HD.webp","laptop",()=>document.querySelector("#features"),"after"],
+ ["mascot/23_service_hello_HD.webp","service",()=>document.querySelector("#customer-center, #customer-hub, .hub-tabs"),"before"],
+ ["mascot/22_like_thank_you_HD.webp","thanks",()=>document.querySelector("footer"),"before"]];
+const css=document.createElement("style");css.textContent=`.mascot{display:flex;align-items:center;gap:10px;margin:14px auto;max-width:720px;padding:0 12px}
+.mascot img{width:112px;height:auto;flex:0 0 auto;filter:drop-shadow(0 0 10px #e6191955);animation:bob 4s ease-in-out infinite}
+.mascot.r{flex-direction:row-reverse;text-align:right}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media(max-width:560px){.mascot img{width:84px}}
+@media(prefers-reduced-motion:reduce){.mascot img{animation:none}}`;document.head.append(css);
+M.forEach(([src,alt,find,where],i)=>{const t=find();if(!t)return;
+ const f=document.createElement("figure");f.className="mascot"+(i%2?" r":"");f.setAttribute("aria-hidden","true");
+ f.innerHTML=`<img src="${src}" alt="" loading="lazy">`;
+ where==="before"?t.before(f):t.after(f)})})();
