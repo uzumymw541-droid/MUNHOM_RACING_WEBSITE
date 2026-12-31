@@ -580,3 +580,26 @@ card.innerHTML=`<b>ความเสถียรของกล่องไร�
 box.prepend(card);
 // the claims above must be confirmed by the developer before publishing
 })();
+
+// ---- Sales + knowledge: "why pair with the knowledge" card and updated Q&A (conservative wording) ----
+(()=>{if(document.getElementById("qa-updated"))return;
+const both=(th,en)=>`<span lang="th">${th}</span><span lang="en">${en}</span>`;
+const anchor=document.querySelector("#wireless-bundle .wb-cta")||document.querySelector("#wireless-bundle");if(!anchor)return;
+const why=document.createElement("div");why.className="why-box";
+why.innerHTML=`<b>${both("ทำไมต้องใช้คู่กับความรู้ในคู่มือ","Why use it with the guide")}</b><p>${both("ตัวไร้สายออกแบบเพื่อลดปัญหาหน้างาน เช่น สายเกะกะ ขั้วหลวม หรือข้อมูลค้าง โดยเน้นการเคลียร์บัฟเฟอร์ UART และรีเซ็ตเซสชัน ส่วนงานแฟลชหนักที่ต้องการความนิ่งสูงสุดแนะนำโหมดสาย USB OTG (ชิป FTDI)","Designed to reduce cable clutter, loose contacts and stale data on site. For heavy flashing that needs maximum stability, USB OTG with an FTDI chip is recommended.")}</p>`;
+anchor.after(why);
+const qa=document.createElement("section");qa.id="qa-updated";qa.className="kb";
+const items=[
+["การเชื่อมต่อและความเสถียร","ใช้ได้กี่ช่องทาง?","เปิดได้ทีละ 1 ช่องทาง ได้แก่ BLE ไร้สาย (XIAO ESP32-C6 • 10400 bps) หรือ USB OTG ต้องปิดช่องทางเดิมก่อนสลับ"],
+["การเชื่อมต่อและความเสถียร","ไร้สายเหมาะกับงานอะไร?","เหมาะกับความคล่องตัว อ่านค่าสด และวินิจฉัยหน้างาน สำหรับแฟลชหนักให้ใช้สาย USB OTG (FTDI)"],
+["แบตเตอรี่และการรับประกัน","แบต 800mAh บอกอะไรได้บ้าง?","แจ้งเตือนเปอร์เซ็นต์แบตของกล่องบนหน้าจอมือถือ ควรชาร์จเก็บไว้ก่อนใช้งาน"],
+["แบตเตอรี่และการรับประกัน","รับประกันเท่าไร?","รับประกันฮาร์ดแวร์ 2 ปี แนะนำเปลี่ยนแบตหรือเคสทุก 1 ปี ดูรายละเอียดกับทางร้าน"],
+["ไฟล์ ROM และชิป","ไฟล์ .bin กับ .xdf ต้องตรงกันอย่างไร?","แอปตรวจการจับคู่ และจะเตือนหรือล็อกการแก้ค่าถ้าไม่ตรง เช่น K1ZF-T01 กับ K1ZF-T11 ต้องไม่สลับกัน"],
+["ไฟล์ ROM และชิป","ทำไมปุ่มแฟลชถูกล็อก?","แอปจะล็อกการแฟลชเมื่อยืนยัน R8C ID จาก ECU จริงไม่ได้ หรือเป็น 00 ทั้งหมด ต้องยืนยันก่อนทุกครั้ง"],
+["การใช้งานจริงบนรถ","ต้องสำรองไฟล์เดิมไหม?","ควรสำรองไฟล์เดิม (Stock ROM) ทุกครั้งก่อนแฟลช และตรวจ checksum ก่อนและหลังแก้"],
+["การใช้งานจริงบนรถ","ทำไมต้องเช็กความปลอดภัย 12 ข้อ?","ช่วยป้องกันการแฟลชตอนไฟตกหรือสัญญาณไม่นิ่ง ถ้าไม่ผ่านให้หยุดทันที"]];
+const groups=[...new Set(items.map(i=>i[0]))];
+qa.innerHTML=`<h2>${both("คำถามที่พบบ่อย (อัปเดต)","Frequently asked questions (updated)")}</h2>`+groups.map(g=>`<details><summary>${g}</summary><div>${items.filter(i=>i[0]===g).map(i=>`<p><b>${i[1]}</b><br>${i[2]}</p>`).join("")}</div></details>`).join("");
+const dl=document.getElementById("kb-warn")?.closest("section.kb");(dl||anchor.parentElement).after(qa);
+const css=document.createElement("style");css.textContent=`.why-box{max-width:720px;margin:14px auto;padding:12px 14px;border-left:4px solid #ff7b00;background:#0a0808;border-radius:8px;font-size:.9rem;line-height:1.55}
+#qa-updated details p{margin:6px 0}`;document.head.append(css)})();
