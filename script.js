@@ -525,3 +525,50 @@ const full=document.getElementById("full-soon");(full||news).after(f);
 
 // remove the poster placed under the full-version button
 document.getElementById("poster-showcase")?.remove();
+
+// ---- Knowledge Base + safety zones (adds only; nothing removed) ----
+(()=>{const el=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstElementChild};
+const css=document.createElement("style");css.textContent=`
+.kb-guard{position:sticky;top:0;z-index:50;margin:0;padding:8px 12px;background:#7f1d1d;color:#fff;font-size:.85rem;font-weight:700;text-align:center;border-bottom:2px solid #ff7b00}
+.kb-guard details summary{cursor:pointer;list-style:none}.kb-guard p{margin:6px 0 0;font-weight:500;text-align:left}
+.kb{max-width:900px;margin:18px auto;padding:0 12px}.kb h2{color:#ff7b00;font-size:1.25rem;margin:0 0 8px}
+.kb-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.kb-tabs a{flex:0 0 auto;padding:6px 10px;border:1px solid #ff7b0066;border-radius:999px;color:#fff;text-decoration:none;font-size:.8rem}
+.kb-filter{width:100%;padding:8px 10px;margin:6px 0 10px;border-radius:8px;border:1px solid #ffffff33;background:#0a0808;color:#fff}
+.kb details{border:1px solid #ffffff22;border-radius:10px;margin:6px 0;background:#0a0808}.kb summary{padding:10px 12px;font-weight:700;cursor:pointer}
+.kb details>div{padding:0 12px 10px;font-size:.88rem;line-height:1.6}
+.kb-matrix{width:100%;border-collapse:collapse;display:block;overflow-x:auto;font-size:.8rem}.kb-matrix th,.kb-matrix td{border:1px solid #ffffff22;padding:6px;text-align:left}
+.kb-badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.72rem;font-weight:700}.ok{background:#14532d}.warn{background:#7c2d12}.lock{background:#4c0519}
+.kb-cards{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:700px){.kb-cards{grid-template-columns:1fr 1fr}}
+.kb-cards div{border:1px solid #ff7b0044;border-radius:10px;padding:10px;background:#0a0808;font-size:.85rem;line-height:1.55}.kb-cards b{color:#ffd36b}`;
+document.head.append(css);
+
+// Zone 1: global guard above the download area
+const guard=el(`<div class="kb-guard" role="alert"><details><summary>⚠️ ห้ามแฟลชตอนไฟแบตรถตก หรือสัญญาณ BLE/OTG ไม่นิ่ง · กดอ่านต่อ</summary><p>หากยังไม่ได้สำรองไฟล์เดิม (Stock ROM) หรือไม่ผ่าน FlashSafetyCheck (12 ข้อ) หรือรหัส ECU ไม่ตรงคู่ ให้หยุดทันที</p></details></div>`);
+const dl=document.getElementById("get-free");if(dl)dl.before(guard);
+
+// Zone 2 + 3 + 4 + 5 in one knowledge-base block placed before the what's-new box
+const kb=el(`<section class="kb" id="knowledge-base">
+<h2>ฐานความรู้การใช้งาน</h2>
+<input class="kb-filter" type="search" placeholder="ค้นหา เช่น แบต, OTG, BLE, checksum, R8C" aria-label="ค้นหาในฐานความรู้">
+<nav class="kb-tabs"><a href="#kb-conn">การเชื่อมต่อ</a><a href="#kb-steps">ขั้นตอน</a><a href="#kb-chip">ชิป USB</a><a href="#kb-rom">ไฟล์ ROM</a><a href="#kb-warn">ข้อควรระวัง</a></nav>
+<details id="kb-conn" open><summary>การเชื่อมต่อ: เปิดได้ทีละ 1 ช่องทาง</summary><div>BLE ไร้สาย (XIAO ESP32-C6 • 10400 bps) สำหรับความคล่องตัวและเช็กหน้างาน · USB OTG สำหรับงานแฟลชหนัก ต้องปิดพอร์ตและเคลียร์บัฟเฟอร์ก่อนสลับช่องทางทุกครั้ง · สถานะแบต BLE (Service 0x180F / 0x2A19) แบต 800mAh</div></details>
+<details id="kb-steps"><summary>ลำดับการใช้งาน</summary><div>1. เปิดสวิตช์กุญแจ/ดับเครื่อง → 2. Handshake/รหัสกล่อง → 3. สำรองไฟล์เดิม → 4. จับคู่ .bin/.xdf → 5. ตรวจ checksum → 6. เช็กความปลอดภัย 12 ข้อ → 7. เริ่มแฟลช → 8. รีเช็ตสถานะหลังจบ</div></details>
+<details id="kb-chip"><summary>ตารางชิป USB</summary><div><table class="kb-matrix"><tr><th>ชิป</th><th>สถานะ</th><th>หมายเหตุ</th></tr>
+<tr><td>FTDI FT232RL / FT232H</td><td><span class="kb-badge ok">แนะนำ</span></td><td>รองรับ Latency 1 ms + Burst</td></tr>
+<tr><td>CH340 / CH341</td><td><span class="kb-badge warn">ใช้ได้</span></td><td>โหมดมาตรฐาน 10400 bps (ไม่รองรับโหมดเร่งความเร็ว)</td></tr>
+<tr><td>CP2102 / CP210x</td><td><span class="kb-badge warn">ใช้ได้</span></td><td>โหมดมาตรฐาน</td></tr>
+<tr><td>PL2303</td><td><span class="kb-badge warn">จำกัด</span></td><td>เสถียรน้อยกว่า แนะนำเปลี่ยน</td></tr></table></div></details>
+<details id="kb-rom"><summary>ไฟล์ ROM และการจับคู่</summary><div>กฎจับคู่ .bin/.xdf ป้องกันรุ่นย่อยที่หน้าตาใกล้เคียงกัน เช่น K1ZF-T01 กับ K1ZF-T11 · ตรวจ checksum ทั้งก่อนและหลังแก้/Redo · ดู diff/offset ก่อนแฟลช · <span class="kb-badge lock">ล็อกแฟลช</span> หาก R8C ID เป็น 00 ทั้งหมด หรือยังเป็น UNVERIFIED · <span class="kb-badge ok">ไฟล์ในเครื่อง</span> กับ <span class="kb-badge ok">ยืนยันจาก ECU จริง</span> แยกกันชัดเจน</div></details>
+<div class="kb-cards" id="kb-warn">
+<div><b>สภาพรถและแบต</b><br>ห้ามแฟลชตอนไฟอ่อนหรือตก คุมไฟให้นิ่ง ห้ามบิดกุญแจหรือขยับปลั๊ก 4-PIN DLC ขณะเขียน</div>
+<div><b>มือถือและพลังงาน</b><br>ปิดโหมดประหยัดพลังงานที่ตัด BLE/OTG ห้ามสลับแอป ล็อกจอ หรือปล่อยสายเรียกค้าง เช็กแบตมือถือและแบตโมดูล 800mAh</div>
+<div><b>การเชื่อมต่อและความเร็ว</b><br>ห้ามสลับโหมดความเร็วหรือเปลี่ยนช่องทางขณะอ่าน/เขียน ห้ามฝืนใช้โหมดเร่งความเร็วกับสายที่ไม่ใช่ FTDI</div>
+<div><b>ตรวจไฟล์ ROM</b><br>ยืนยัน ECU ID และ ROM size ให้ตรงคู่ ตรวจ diff/checksum และห้ามแฟลชหาก R8C ID ยังไม่ยืนยัน</div>
+</div></section>`);
+const news=document.querySelector("section.news");if(news)news.before(kb);
+
+// zone 2 filter: hide non-matching details
+kb.querySelector(".kb-filter").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();
+ kb.querySelectorAll("details").forEach(d=>{d.style.display=!q||d.textContent.toLowerCase().includes(q)?"":"none"});
+ kb.querySelectorAll(".kb-cards>div").forEach(c=>{c.style.display=!q||c.textContent.toLowerCase().includes(q)?"":"none"})});
+})();
