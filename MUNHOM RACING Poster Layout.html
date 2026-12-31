@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNHOM RACING — ชุดคู่จูนไร้สายเต็มระบบ (6,900 บาท)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Prompt:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --poster-w: 1080px;
+      --poster-h: 1350px;
+      --poster-scale: 0.36;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Prompt', 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(239, 68, 68, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.14), transparent 42%),
+        #070709;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Outer viewport stage so the poster scales cleanly on mobile/desktop without horizontal scroll */
+    .stage-wrapper {
+      width: calc(var(--poster-w) * var(--poster-scale));
+      height: calc(var(--poster-h) * var(--poster-scale));
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .poster {
+      width: var(--poster-w);
+      height: var(--poster-h);
+      transform: scale(var(--poster-scale));
+      transform-origin: top left;
+      position: relative;
+      overflow: hidden;
+      border-radius: 36px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(249, 115, 22, 0.28) 0%, rgba(185, 28, 28, 0.16) 36%, rgba(10, 10, 13, 0.98) 72%),
+        linear-gradient(180deg, #150909 0%, #09090c 48%, #070709 100%);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(251, 146, 60, 0.25),
+        inset 0 0 80px rgba(239, 68, 68, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 44px 48px 38px;
+    }
+
+    /* Racing speed streaks & carbon texture */
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -24deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        radial-gradient(circle at 50% 54%, rgba(239, 68, 68, 0.22), transparent 58%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .poster > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .racing-skew {
+      transform: skewX(-10deg);
+    }
+
+    .racing-unskew {
+      transform: skewX(10deg);
+    }
+
+    .flame-text {
+      background: linear-gradient(180deg, #fff7ed 0%, #fdba74 36%, #fb923c 64%, #ef4444 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(239, 68, 68, 0.45));
+    }
+
+    .price-pill {
+      background: linear-gradient(90deg, rgba(127, 29, 29, 0.85) 0%, rgba(194, 65, 12, 0.92) 50%, rgba(127, 29, 29, 0.85) 100%);
+      border: 2px solid rgba(253, 186, 116, 0.7);
+      box-shadow: 0 12px 35px rgba(234, 88, 12, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .feature-card {
+      background: linear-gradient(155deg, rgba(28, 28, 35, 0.95) 0%, rgba(14, 14, 19, 0.98) 100%);
+      border: 1.5px solid rgba(251, 146, 60, 0.28);
+      border-radius: 24px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .feature-card.accent-red {
+      border-color: rgba(248, 113, 113, 0.42);
+    }
+
+    .ble-badge {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #431407 100%);
+      border: 2px solid rgba(125, 211, 252, 0.65);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
+    }
+
+    .toast-msg {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Hide floating controls when printing or saving PDF */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #070709 !important;
+        padding: 0 !important;
+      }
+      .stage-wrapper {
+        width: var(--poster-w) !important;
+        height: var(--poster-h) !important;
+        margin: 0 !important;
+      }
+      .poster {
+        transform: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-5 px-3 sm:px-6 flex flex-col items-center gap-4">
+
+  <!-- Floating Controls (Outside Poster, Hidden on Print) -->
+  <header class="no-print w-full max-w-4xl rounded-2xl bg-zinc-900/95 border border-orange-500/30 p-3.5 sm:p-4 shadow-2xl backdrop-blur">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-400">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+          Poster Preview &amp; Capture Bar
+        </div>
+        <p id="ratio-caption" class="text-xs sm:text-sm text-zinc-300 mt-0.5">
+          โหมดปัจจุบัน: <strong class="text-white">4:5 (1080×1350 px)</strong> — เหมาะกับ IG/Facebook/Line OA แคปเต็มกรอบได้พอดี
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btn-4-5"
+          type="button"
+          onclick="setAspectRatio('4:5')"
+          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-lg shadow-orange-600/25 active:scale-95 transition"
+        >
+          1080×1350 (4:5)
+        </button>
+        <button
+          id="btn-9-16"
+          type="button"
+          onclick="setAspectRatio('9:16')"
+          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 active:scale-95 transition"
+        >
+          1080×1920 (9:16)
+        </button>
+        <button
+          type="button"
+          onclick="copyCaption()"
+          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-amber-500/30 active:scale-95 transition"
+        >
+          คัดลอกแคปชัน
+        </button>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-100 hover:bg-white text-zinc-950 active:scale-95 transition"
+        >
+          พิมพ์ / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Capture Tip -->
+    <div class="mt-3 pt-3 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-400">
+      <span>
+        💡 <strong class="text-zinc-200">วิธีแคปให้คมเต็มกรอบ:</strong> บนมือถือให้ซูมออก/หมุนดูแบบเต็มหน้าจอ หรือเปิดบนคอมแล้วใช้ DevTools Capture Node ที่ <code class="text-orange-300">.poster</code> (1080px)
+      </span>
+      <span id="copy-feedback" class="toast-msg text-emerald-400 font-semibold opacity-0">คัดลอกแล้ว</span>
+    </div>
+  </header>
+
+  <!-- Responsive Poster Stage -->
+  <main class="stage-wrapper" id="stage-wrapper">
+    <article class="poster" id="poster" aria-label="MUNHOM RACING Poster">
+
+      <!-- TOP BRAND HEADER -->
+      <section class="text-center">
+        <div class="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-zinc-900/90 border border-orange-500/40 mb-4">
+          <span class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
+          <span class="text-sm font-extrabold tracking-[0.22em] text-orange-300 uppercase">
+            ANDROID ECU TUNING PIONEER
+          </span>
+        </div>
+
+        <div class="racing-skew inline-block px-9 py-3 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-orange-600 border-2 border-amber-300/70 shadow-2xl">
+          <div class="racing-unskew flex items-baseline justify-center gap-4">
+            <span class="text-6xl font-black tracking-tight text-white drop-shadow">มันหอม รีแมพ</span>
+            <span class="text-2xl font-black tracking-[0.18em] text-amber-200 uppercase">MUNHOM RACING</span>
+          </div>
+        </div>
+
+        <h1 class="mt-5 text-[58px] leading-[1.06] font-black flame-text tracking-tight">
+          ชุดคู่จูนไร้สายเต็มระบบ
+        </h1>
+        <p class="mt-2 text-[22px] font-bold tracking-[0.14em] text-zinc-200 uppercase">
+          (SOFTWARE + HARDWARE BUNDLE)
+        </p>
+        <p class="mt-2 text-[25px] font-extrabold text-orange-300">
+          MUNHOM ECU TUNER PRO MAX × WIRELESS K-LINE PRO
+        </p>
+
+        <!-- Price & Compatibility Row -->
+        <div class="mt-5 flex items-center justify-center gap-5 flex-wrap">
+          <div class="price-pill px-9 py-3.5 rounded-2xl flex items-baseline gap-3">
+            <span class="text-xl font-bold text-amber-100">ราคาโปรโมชัน</span>
+            <span class="text-5xl font-black text-white tracking-tight">6,900 บาท</span>
+            <span class="text-xl font-extrabold text-amber-200">(ตลอดชีพ)</span>
+          </div>
+          <div class="px-6 py-4 rounded-2xl bg-zinc-900/95 border border-orange-400/40 text-left">
+            <div class="text-xs font-bold uppercase tracking-wider text-orange-400">รุ่นรถที่รองรับ</div>
+            <div class="text-[21px] font-extrabold text-white leading-snug">
+              110i, 125i, PCX, Lead, Giorno<br />
+              <span class="text-amber-300">จนถึง Forza 350 / ADV 350</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIDDLE SHOWCASE: APP TABLET + BLE LINK + HARDWARE BOX -->
+      <section class="my-4 grid grid-cols-12 gap-5 items-center">
+
+        <!-- App Mockup (7 cols) -->
+        <div class="col-span-7 rounded-3xl bg-zinc-950/95 border-2 border-zinc-700/80 p-5 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-red-600/25 border border-red-500/50 text-red-300 text-xs font-extrabold">
+                PRO MAX
+              </span>
+              <span class="text-sm font-bold text-zinc-200">MUNHOM ECU TUNER • ANDROID</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+              XDF MATCHED
+            </span>
+          </div>
+
+          <div class="grid grid-cols-12 gap-4 items-center">
+            <!-- Left Menu Tabs -->
+            <div class="col-span-4 space-y-2 text-xs font-bold">
+              <div class="px-3 py-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 text-white">3D Fuel / Ign</div>
+              <div class="px-3 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-zinc-800">Live Sensors</div>
+              <div class="px-3 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-zinc-800">DTC Read/Clear</div>
+              <div class="px-3 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-zinc-800">.BIN / .XDF Guard</div>
+              <div class="px-3 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-zinc-800">Checksum OK</div>
+            </div>
+
+            <!-- Right 3D Surface + RPM Gauge SVG -->
+            <div class="col-span-8 space-y-3">
+              <div class="rounded-2xl bg-[#0d1017] border border-zinc-800 p-3">
+                <svg viewBox="0 0 360 135" class="w-full h-auto" role="img" aria-label="กราฟ 3D และมาตรวัดรอบ">
+                  <defs>
+                    <linearGradient id="surfaceGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#ef4444" />
+                      <stop offset="50%" stop-color="#f97316" />
+                      <stop offset="100%" stop-color="#facc15" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 3D Map Mesh -->
+                  <polygon points="20,108 125,38 225,68 120,126" fill="url(#surfaceGrad)" opacity="0.32" stroke="#fb923c" stroke-width="1.5" />
+                  <path d="M35,102 Q95,62 155,78 T215,62" fill="none" stroke="#fdba74" stroke-width="3" />
+                  <path d="M55,114 Q115,78 175,92 T222,76" fill="none" stroke="#ef4444" stroke-width="2.5" />
+                  <text x="20" y="22" fill="#94a3b8" font-size="12" font-weight="700">3D IGNITION / AFR MAP</text>
+
+                  <!-- RPM Gauge -->
+                  <circle cx="300" cy="72" r="46" fill="#111827" stroke="#334155" stroke-width="6" />
+                  <path d="M262,96 A44,44 0 1,1 338,96" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round" />
+                  <line x1="300" y1="72" x2="328" y2="48" stroke="#ef4444" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="300" cy="72" r="5" fill="#fff" />
+                  <text x="300" y="102" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="900">9,800 RPM</text>
+                </svg>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 py-2">
+                  <div class="text-[11px] text-zinc-400">AFR Target</div>
+                  <div class="text-base font-black text-amber-300">12.8:1</div>
+                </div>
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 py-2">
+                  <div class="text-[11px] text-zinc-400">Battery ECU</div>
+                  <div class="text-base font-black text-emerald-400">12.7 V</div>
+                </div>
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 py-2">
+                  <div class="text-[11px] text-zinc-400">Safety Check</div>
+                  <div class="text-base font-black text-orange-400">12/12 PASS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware Box + BLE Bridge + 4-PIN DLC (5 cols) -->
+        <div class="col-span-5 flex flex-col items-center gap-3.5">
+          <div class="ble-badge px-5 py-2 rounded-full flex items-center gap-2.5">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7 7 10 10-5 5V2l5 5L7 17" />
+            </svg>
+            <span class="text-[17px] font-black tracking-wide text-sky-200">
+              BLE WIRELESS (ESP32-C6) • 10400 BPS
+            </span>
+          </div>
+
+          <!-- Vector Hardware + 4-PIN DLC Connector -->
+          <div class="w-full rounded-3xl bg-zinc-950/95 border-2 border-orange-500/45 p-4 shadow-2xl">
+            <svg viewBox="0 0 430 220" class="w-full h-auto" role="img" aria-label="กล่อง MUNHOM WIRELESS K-LINE PRO และปลั๊ก Honda 4-PIN DLC">
+              <defs>
+                <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#27272a" />
+                  <stop offset="100%" stop-color="#09090b" />
+                </linearGradient>
+                <linearGradient id="stripeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#dc2626" />
+                  <stop offset="100%" stop-color="#f97316" />
+                </linearGradient>
+              </defs>
+
+              <!-- Enclosure -->
+              <rect x="14" y="22" width="286" height="176" rx="22" fill="url(#boxGrad)" stroke="#fb923c" stroke-width="2.5" />
+              <rect x="26" y="34" width="262" height="44" rx="12" fill="url(#stripeGrad)" />
+              <text x="157" y="62" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="900">MUNHOM K-LINE PRO</text>
+
+              <!-- Status LEDs -->
+              <circle cx="52" cy="112" r="8" fill="#22c55e" />
+              <text x="68" y="117" fill="#cbd5e1" font-size="13" font-weight="700">PWR / 800mAh</text>
+              <circle cx="182" cy="112" r="8" fill="#38bdf8" />
+              <text x="198" y="117" fill="#bae6fd" font-size="13" font-weight="700">BLE LINK</text>
+
+              <!-- Spec Lines -->
+              <text x="34" y="152" fill="#fed7aa" font-size="14" font-weight="700">XIAO ESP32-C6 • L9637D</text>
+              <text x="34" y="176" fill="#94a3b8" font-size="13" font-weight="600">MUTUAL EXCLUSION GUARD</text>
+
+              <!-- Cable -->
+              <path d="M300 118 C324 118 326 118 344 118" fill="none" stroke="#18181b" stroke-width="16" stroke-linecap="round" />
+              <path d="M300 118 C324 118 326 118 344 118" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="8 6" />
+
+              <!-- 4-PIN DLC Plug -->
+              <rect x="342" y="84" width="74" height="68" rx="12" fill="#fef08a" stroke="#eab308" stroke-width="3" />
+              <rect x="355" y="98" width="18" height="16" rx="3" fill="#422006" />
+              <rect x="383" y="98" width="18" height="16" rx="3" fill="#422006" />
+              <rect x="355" y="122" width="18" height="16" rx="3" fill="#422006" />
+              <rect x="383" y="122" width="18" height="16" rx="3" fill="#422006" />
+              <text x="379" y="176" text-anchor="middle" fill="#fde047" font-size="14" font-weight="900">4-PIN DLC</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 FEATURE CARDS (NON-DUPLICATED, HIGH LEGIBILITY) -->
+      <section class="grid grid-cols-2 gap-4">
+        <div class="feature-card accent-red p-5 flex items-start gap-4">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-red-500/20 border border-red-400/50 flex items-center justify-center text-2xl font-black text-orange-300">
+            01
+          </div>
+          <div>
+            <h2 class="text-[23px] font-black text-white leading-snug">
+              รองรับการแฟลชไร้สาย Android
+            </h2>
+            <p class="mt-1 text-[18px] font-medium text-amber-200 leading-snug">
+              (โหมด OTG แนะนำสำหรับแฟลชหนัก)
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-card p-5 flex items-start gap-4">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-orange-500/20 border border-orange-400/50 flex items-center justify-center text-2xl font-black text-amber-300">
+            02
+          </div>
+          <div>
+            <h2 class="text-[23px] font-black text-white leading-snug">
+              แจ้งเตือน % แบตเตอรี่ 800mAh
+            </h2>
+            <p class="mt-1 text-[18px] font-medium text-zinc-300 leading-snug">
+              บนหน้าจอมือถือแบบเรียลไทม์
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-card p-5 flex items-start gap-4">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-orange-500/20 border border-orange-400/50 flex items-center justify-center text-2xl font-black text-amber-300">
+            03
+          </div>
+          <div>
+            <h2 class="text-[23px] font-black text-white leading-snug">
+              อ่านค่าสด • ลบโค้ด • กราฟ 3D
+            </h2>
+            <p class="mt-1 text-[18px] font-medium text-zinc-300 leading-snug">
+              ตรวจจับคู่ .bin/.xdf ก่อนยืนยัน
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-card accent-red p-5 flex items-start gap-4">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-red-500/20 border border-red-400/50 flex items-center justify-center text-2xl font-black text-orange-300">
+            04
+          </div>
+          <div>
+            <h2 class="text-[23px] font-black text-white leading-snug">
+              ปลั๊กตรงรุ่น Honda 4-PIN DLC
+            </h2>
+            <p class="mt-1 text-[18px] font-medium text-zinc-300 leading-snug">
+              เสียบใช้งานได้ทันที ไม่ต้องตัดต่อสาย
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM FOOTER BAR -->
+      <footer class="mt-5 pt-4 border-t border-orange-500/30 flex items-center justify-between gap-4">
+        <div class="text-[20px] font-bold text-zinc-100 leading-snug">
+          ซอฟต์แวร์ลิขสิทธิ์ตลอดชีพ • รับประกันฮาร์ดแวร์ • พร้อมทีมช่างซัพพอร์ตดูแล
+        </div>
+        <div class="shrink-0 flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-700">
+          <span class="inline-flex flex-col w-7 h-5 rounded overflow-hidden border border-white/20" aria-hidden="true">
+            <span class="h-1/5 bg-red-600"></span>
+            <span class="h-1/5 bg-white"></span>
+            <span class="h-2/5 bg-blue-800"></span>
+            <span class="h-1/5 bg-white"></span>
+            <span class="h-1/5 bg-red-600"></span>
+          </span>
+          <div class="text-right leading-tight">
+            <div class="text-xs font-extrabold tracking-widest text-zinc-300">MADE IN THAILAND</div>
+            <div class="text-sm font-black text-orange-400">MUNHOM RACING</div>
+          </div>
+        </div>
+      </footer>
+
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const POSTER_W = 1080;
+      const ratios = {
+        '4:5': { height: 1350, label: '4:5 (1080×1350 px)' },
+        '9:16': { height: 1920, label: '9:16 (1080×1920 px)' }
+      };
+
+      let currentRatio = '4:5';
+
+      function updateScale() {
+        try {
+          const wrapper = document.getElementById('stage-wrapper');
+          const poster = document.getElementById('poster');
+          if (!wrapper || !poster) return;
+
+          const availableWidth = Math.max(280, document.documentElement.clientWidth - 28);
+          const scale = Math.min(1, availableWidth / POSTER_W);
+          const height = ratios[currentRatio].height;
+
+          document.documentElement.style.setProperty('--poster-w', `${POSTER_W}px`);
+          document.documentElement.style.setProperty('--poster-h', `${height}px`);
+          document.documentElement.style.setProperty('--poster-scale', scale.toFixed(4));
+          poster.style.height = `${height}px`;
+        } catch (err) {
+          console.error('Failed to update poster scale:', err);
+        }
+      }
+
+      window.setAspectRatio = function (ratio) {
+        if (!ratios[ratio]) return;
+        currentRatio = ratio;
+
+        const btn45 = document.getElementById('btn-4-5');
+        const btn916 = document.getElementById('btn-9-16');
+        const caption = document.getElementById('ratio-caption');
+
+        const activeCls = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-lg shadow-orange-600/25 active:scale-95 transition';
+        const idleCls = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 active:scale-95 transition';
+
+        if (btn45 && btn916) {
+          btn45.className = ratio === '4:5' ? activeCls : idleCls;
+          btn916.className = ratio === '9:16' ? activeCls : idleCls;
+        }
+        if (caption) {
+          caption.innerHTML = `โหมดปัจจุบัน: <strong class="text-white">${ratios[ratio].label}</strong> — เหมาะกับแคปหน้าจอเต็มกรอบและส่งต่อให้ลูกค้า`;
+        }
+        updateScale();
+      };
+
+      window.copyCaption = function () {
+        const text = [
+          'ชุดคู่จูนไร้สายเต็มระบบ — MUNHOM ECU TUNER PRO MAX × WIRELESS K-LINE PRO',
+          'ราคาโปรโมชัน 6,900 บาท (ตลอดชีพ) | BLE WIRELESS (ESP32-C6) • 10400 BPS',
+          'รองรับ: 110i, 125i, PCX, Lead, Giorno จนถึง Forza 350 / ADV 350',
+          '• รองรับการแฟลชไร้สาย Android (โหมด OTG แนะนำสำหรับแฟลชหนัก)',
+          '• แจ้งเตือน % แบตเตอรี่ 800mAh บนหน้าจอมือถือ',
+          '• อ่านค่าสด • ลบโค้ด • กราฟ 3D • ตรวจจับคู่ .bin/.xdf',
+          '• ปลั๊กตรงรุ่น Honda 4-PIN DLC เสียบใช้งานได้ทันที',
+          'ซอฟต์แวร์ลิขสิทธิ์ตลอดชีพ • รับประกันฮาร์ดแวร์ • พร้อมทีมช่างซัพพอร์ตดูแล'
+        ].join('\n');
+
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+
+          const fb = document.getElementById('copy-feedback');
+          if (fb) {
+            fb.style.opacity = '1';
+            setTimeout(() => { fb.style.opacity = '0'; }, 1800);
+          }
+        } catch (err) {
+          console.error('Copy failed:', err);
+        }
+      };
+
+      window.addEventListener('load', updateScale);
+      window.addEventListener('resize', updateScale);
+      updateScale();
+    })();
+  </script>
+</body>
+</html>
