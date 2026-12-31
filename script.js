@@ -603,3 +603,47 @@ qa.innerHTML=`<h2>${both("คำถามที่พบบ่อย (อัป�
 const dl=document.getElementById("kb-warn")?.closest("section.kb");(dl||anchor.parentElement).after(qa);
 const css=document.createElement("style");css.textContent=`.why-box{max-width:720px;margin:14px auto;padding:12px 14px;border-left:4px solid #ff7b00;background:#0a0808;border-radius:8px;font-size:.9rem;line-height:1.55}
 #qa-updated details p{margin:6px 0}`;document.head.append(css)})();
+
+// ---- Quick menu bar + two-line CTA labels + light effects (mobile-safe) ----
+(()=>{if(document.getElementById("quick-bar"))return;
+const css=document.createElement("style");css.textContent=`
+#quick-bar{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;scroll-snap-type:x proximity;scrollbar-width:none;background:#0a0808;border-bottom:1px solid #ff7b0033}
+#quick-bar::-webkit-scrollbar{display:none}
+#quick-bar a{flex:0 0 auto;scroll-snap-align:start;padding:8px 14px;border-radius:999px;border:1px solid #ff7b0066;color:#fff;font-weight:800;font-size:.85rem;text-decoration:none;white-space:nowrap;transition:box-shadow .3s,border-color .3s}
+#quick-bar a:hover,#quick-bar a:focus-visible{box-shadow:0 0 10px #ff7b0066}
+#quick-bar a.on{border-color:#ff3b3b;box-shadow:0 0 8px #ff3b3b88,0 0 0 1px #ff7b00aa}
+.cta2{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25;text-align:left;padding:8px 14px;border-radius:10px;border:1px solid #ff7b0088;background:linear-gradient(90deg,#3a0808,#7a1a05);color:#fff;text-decoration:none;font-weight:800;transition:box-shadow .3s,transform .2s}
+.cta2 small{font-weight:500;font-size:.75rem;color:#ffd7a8}
+.cta2 .arr{display:inline-block;transition:transform .3s}
+.cta2:hover,.cta2:focus-visible{box-shadow:0 0 14px #ff7b0077;transform:translateY(-1px)}
+.cta2:hover .arr,.cta2:focus-visible .arr{transform:translateX(3px)}
+.cta2.main{background:linear-gradient(100deg,#e61919,#ff7b00 60%,#ffb347);background-size:200% 100%;animation:sweepcta 6s ease-in-out infinite}
+@keyframes sweepcta{50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.cta2.main{animation:none}.cta2 .arr{transition:none}}
+@media(max-width:430px){#quick-bar a{font-size:.8rem;padding:7px 12px}.cta2{width:100%}}`;
+document.head.append(css);
+
+// quick menu bar under the header
+const header=document.querySelector("header")||document.body.firstElementChild;
+const items=[["ฐานความรู้","#knowledge-base"],["ชิป & ROM","#kb-chip"],["Q&A","#qa-updated"],["ชุดคู่ 6,900","#wireless-bundle"]];
+const bar=document.createElement("nav");bar.id="quick-bar";bar.setAttribute("aria-label","เมนูด่วน");
+bar.innerHTML=items.map(([t,h])=>`<a href="${h}">${t}</a>`).join("");
+header.after(bar);
+const links=[...bar.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
+items.forEach(([,h])=>{const s=document.querySelector(h);if(s)io.observe(s)});
+
+// two-line CTA on product "details" and knowledge headings
+const sub={"MUNHOM ECU TUNER PRO MAX":"โปรตลอดชีพ • อัปเดตฟรี","MUNHOM BIN EDITOR PRO":"สอบถามรายละเอียดที่ร้าน","MUNHOM YAMAHA PRO MAX":"เร็วๆ นี้ • จูน Yamaha ครบจบในแอป","ชุดคู่หูจูนไร้สายเต็มระบบ":"กันสัญญาณหลุด • รับประกัน 2 ปี • โปร 6,900"};
+document.querySelectorAll("#software-suite details, #software-suite summary, #software-suite .details-toggle").forEach(el=>{
+ const t=(el.textContent||"").trim();if(!/ดูรายละเอียด/.test(t)||el.dataset.cta)return;el.dataset.cta="1";
+ const card=el.closest("article");const title=card?.querySelector("h2,h3")?.textContent.trim()||"";
+ const note=Object.keys(sub).find(k=>title.includes(k))?sub[k=Object.keys(sub).find(k=>title.includes(k))]:"ดูรายละเอียดเพิ่มเติม";
+ el.classList.add("cta2");el.innerHTML=`<span>ดูรายละเอียด <span class="arr">→</span></span><small>${note}</small>`});
+// KB headings: add a selling line under each knowledge summary
+const kbNote={"การเชื่อมต่อ":"กันสัญญาณหลุด • เลือกช่องทางให้เหมาะกับงาน","ลำดับการใช้งาน":"ทำตามลำดับ ลดความเสี่ยงหน้างาน","ตารางชิป USB":"FTDI แนะนำสำหรับแฟลชหนัก","ไฟล์ ROM":"ตรวจคู่ไฟล์ก่อนแฟลชทุกครั้ง"};
+document.querySelectorAll("#knowledge-base details>summary").forEach(s=>{const t=s.textContent;const k=Object.keys(kbNote).find(x=>t.includes(x));if(!k||s.querySelector("small"))return;
+ s.innerHTML=`${t}<small style="display:block;font-weight:500;font-size:.78rem;color:#ffd7a8;margin-top:2px">${kbNote[k]}</small>`});
+// primary CTA
+document.querySelectorAll("#wireless-bundle .btn.ord").forEach(b=>b.classList.add("cta2","main"));
+})();
