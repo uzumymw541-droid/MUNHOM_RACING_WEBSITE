@@ -513,3 +513,12 @@ M.forEach(([src,alt,find,where],i)=>{const t=find();if(!t)return;
  const f=document.createElement("figure");f.className="mascot"+(i%2?" r":"");f.setAttribute("aria-hidden","true");
  f.innerHTML=`<img src="${src}" alt="" loading="lazy">`;
  where==="before"?t.before(f):t.after(f)})})();
+
+// poster placed in the empty gap under the full-version teaser button
+(()=>{const news=document.querySelector("section.news");if(!news||document.getElementById("poster-showcase"))return;
+const f=document.createElement("figure");f.id="poster-showcase";
+f.innerHTML='<img src="poster-banner.webp" alt="MUNHOM RACING ชุดคู่จูนไร้สายเต็มระบบ 6,900 บาท" loading="lazy">';
+const css=document.createElement("style");css.textContent="#poster-showcase{max-width:640px;margin:16px auto;padding:0 12px}#poster-showcase img{width:100%;height:auto;border-radius:14px;box-shadow:0 0 22px #e6191966,0 0 0 1px #ff7b0055;display:block}";
+document.head.append(css);
+const full=document.getElementById("full-soon");(full||news).after(f);
+})();
