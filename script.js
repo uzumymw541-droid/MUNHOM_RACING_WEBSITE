@@ -572,3 +572,11 @@ kb.querySelector(".kb-filter").addEventListener("input",e=>{const q=e.target.val
  kb.querySelectorAll("details").forEach(d=>{d.style.display=!q||d.textContent.toLowerCase().includes(q)?"":"none"});
  kb.querySelectorAll(".kb-cards>div").forEach(c=>{c.style.display=!q||c.textContent.toLowerCase().includes(q)?"":"none"})});
 })();
+
+// ---- Wireless stability highlight (WIRELESS K-LINE PRO), wording kept conservative ----
+(()=>{const box=document.getElementById("kb-warn");if(!box||document.getElementById("kb-stable"))return;
+const card=document.createElement("div");card.id="kb-stable";
+card.innerHTML=`<b>ความเสถียรของกล่องไร้สาย (WIRELESS K-LINE PRO)</b><br>ออกแบบให้ใช้เช็กหน้างานได้อย่างมั่นใจ ลดโอกาสข้อมูลขาดหายจากการรับ-ส่งผ่าน UART ด้วยการจัดการบัฟเฟอร์และรีเซ็ตสถานะเซสชัน ไม่อนุญาตให้เปิดหลายช่องทางพร้อมกัน และมีระบบ Watchdog ช่วยกันค้างระหว่างโหมดแฟลช<br><span class="kb-badge warn">คำแนะนำ</span> โหมดไร้สาย BLE เหมาะกับความคล่องตัว อ่านค่าสด และวินิจฉัย ส่วนงานแฟลชหนักที่ต้องการความนิ่งสูงสุดให้ใช้สาย USB OTG (ชิป FTDI)`;
+box.prepend(card);
+// the claims above must be confirmed by the developer before publishing
+})();
