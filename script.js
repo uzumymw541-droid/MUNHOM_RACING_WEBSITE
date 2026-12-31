@@ -647,3 +647,30 @@ document.querySelectorAll("#knowledge-base details>summary").forEach(s=>{const t
 // primary CTA
 document.querySelectorAll("#wireless-bundle .btn.ord").forEach(b=>b.classList.add("cta2","main"));
 })();
+
+// recommended tablet for use with the shop's software (contact for price; not sold on site)
+(()=>{if(document.getElementById("rec-tablet"))return;
+const anchor=document.querySelector("#wireless-bundle")||document.querySelector("section.news");if(!anchor)return;
+const sec=document.createElement("section");sec.id="rec-tablet";sec.className="rec";
+sec.innerHTML=`<h2>สินค้าแนะนำ: แท็บเล็ตสำหรับโปรแกรม MUNHOM</h2>
+<p class="rec-tag">Xiaomi Pad · หน้าจอ 12.1 นิ้ว 2.5K · แนะนำโดยทางร้าน ไม่ได้เป็นผู้จำหน่ายแบรนด์</p>
+<div class="rec-swipe"><div class="rec-track">
+<figure><img src="tablet-1.webp" alt="หน้าจอคมชัด 2.5K ขนาด 12.1 นิ้ว รีเฟรชเรต 120Hz" loading="lazy"></figure>
+<figure><img src="tablet-2.webp" alt="แบตเตอรี่ 12000mAh (typ) รองรับชาร์จย้อนกลับ 27W" loading="lazy"></figure>
+<figure><img src="tablet-3.webp" alt="หน่วยประมวลผล Snapdragon 7s Gen 4 ระดับ 4nm" loading="lazy"></figure>
+</div></div>
+<ul class="rec-points">
+<li>หน้าจอ 12.1 นิ้ว ความละเอียด 2.5K รีเฟรชเรตสูงสุด 120Hz (ตรงกับข้อแนะนำของแอป)</li>
+<li>แบตเตอรี่ขนาดใหญ่ 12000mAh (typ) รองรับการชาร์จย้อนกลับ 27W</li>
+<li>ชิปเซ็ต Snapdragon 7s Gen 4 (4nm)</li>
+</ul>
+<p class="rec-check">ก่อนซื้อ ตรวจสเปกกับข้อกำหนดแอป: Android 12 ขึ้นไป · RAM 6 GB ขึ้นไป · หน้าจอ 60Hz ขึ้นไป (แนะนำ 120Hz)</p>
+<p class="rec-cta"><a class="cta2 main" href="https://www.facebook.com/share/1AMzshgyHZ/" target="_blank" rel="noopener"><span>สอบถามราคาและสั่งซื้อ ↗</span><small>Facebook ของร้าน</small></a> <a class="cta2" href="mailto:uzumymw541@gmail.com"><span>อีเมล</span><small>uzumymw541@gmail.com</small></a></p>`;
+anchor.after(sec);
+const css=document.createElement("style");css.textContent=`#rec-tablet{max-width:760px;margin:22px auto;padding:14px;border:1px solid #ff7b0044;border-radius:12px;background:#0a0808}
+#rec-tablet h2{color:#ff7b00;font-size:1.2rem;margin:0 0 4px}#rec-tablet .rec-tag{font-size:.8rem;opacity:.75;margin:0 0 10px}
+#rec-tablet .rec-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px}
+#rec-tablet .rec-track figure{flex:0 0 100%;margin:0;scroll-snap-align:start}#rec-tablet img{width:100%;height:auto;display:block;border-radius:8px}
+#rec-tablet .rec-points{padding-left:18px;font-size:.9rem;line-height:1.6}
+#rec-tablet .rec-check{font-size:.8rem;color:#ffd7a8;margin:8px 0}
+#rec-tablet .rec-cta{display:flex;gap:10px;flex-wrap:wrap}`;document.head.append(css)})();
