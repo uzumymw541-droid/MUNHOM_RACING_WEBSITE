@@ -522,3 +522,6 @@ const css=document.createElement("style");css.textContent="#poster-showcase{max-
 document.head.append(css);
 const full=document.getElementById("full-soon");(full||news).after(f);
 })();
+
+// remove the poster placed under the full-version button
+document.getElementById("poster-showcase")?.remove();
