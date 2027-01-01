@@ -678,7 +678,7 @@ const css=document.createElement("style");css.textContent=`#rec-tablet{max-width
 // ===== v5.17.2 (1 Jan 2027): new slides, 7-day trial card, what's new =====
 (()=>{
 // paste the APK download link between the quotes, then upload this file again
-const TRIAL_APK_URL="";
+const TRIAL_APK_URL="https://drive.google.com/drive/folders/1IvJRad2OG_QoB5QN108BU_0V-KjLlEZL";
 
 const g=$("#gallery"),swipe=$(".swipe");
 if(g){const caps=["หน้าปัดเรือนไมล์","ตารางน้ำมันแบบเต็มจอ","ตารางน้ำมัน 3D และเครื่องมือปรับค่า","กราฟ 3D เต็มจอ","AFR เป้าหมาย 3D","เปิด/ปิดโค้ด DTC และเซนเซอร์","จัดการการเชื่อมต่อและอัดไฟล์","ตั้งค่าและตัวการ์ตูน"];
