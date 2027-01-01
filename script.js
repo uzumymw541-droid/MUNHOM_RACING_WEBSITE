@@ -675,7 +675,7 @@ const css=document.createElement("style");css.textContent=`#rec-tablet{max-width
 #rec-tablet .rec-check{font-size:.8rem;color:#ffd7a8;margin:8px 0}
 #rec-tablet .rec-cta{display:flex;gap:10px;flex-wrap:wrap}`;document.head.append(css)})();
 
-// ===== v5.17.2 (1 Jan 2027): new slides, 7-day trial card, what's new =====
+// ===== v5.17.2 (1 Jan 2027): new slides, Key Edition card, what's new =====
 (()=>{
 // paste the APK download link between the quotes, then upload this file again
 const TRIAL_APK_URL="https://drive.google.com/drive/folders/1IvJRad2OG_QoB5QN108BU_0V-KjLlEZL";
@@ -689,17 +689,19 @@ if(swipe)swipe.textContent=`ปัดซ้าย-ขวาเพื่อดู
 
 const free=$("#get-free a.freebtn");
 if(free){const card=document.createElement("div");card.className="trial517";
-card.innerHTML=`<p class="t5-ribbon">🎉 ของขวัญปีใหม่ 2027 จากร้าน MUNHOM RACING มอบให้ทดลองใช้งานเต็มระบบฟรี!</p>
+card.innerHTML=`<p class="t5-ribbon">🎉 ของขวัญปีใหม่ 2027 จากร้าน MUNHOM RACING มอบสิทธิ์ทดลองใช้งานเต็มระบบ!</p>
 <div class="t5-logo"><img src="assets/app-icon.png" alt="" width="64" height="64" onerror="this.remove()"><b>⚡ MUNHOM ECU TUNER PRO MAX</b></div>
-<a class="t5-btn">ดาวน์โหลดรุ่นทดลองใช้ฟรี 7 วัน (v5.17.2)</a>
-<p class="t5-note">ติดตั้ง ต่อเน็ต แล้วเปิดใช้ได้ทันที 7 วันเต็มระบบ (ไม่ต้องกรอกคีย์ · รองรับ Android 12 ขึ้นไป)</p>`;
+<a class="t5-btn">ดาวน์โหลดแอป MUNHOM Key Edition (v5.17.2)</a>
+<p class="t5-note">โหลดติดตั้งฟรี! แล้วทักแชท Facebook / อีเมล เพื่อขอรับรหัสคีย์เปิดใช้งานกับทางร้านได้ทันที (รองรับ Android 12 ขึ้นไป)</p>
+<a class="t5-key" href="#customer-hub">💬 ขอรับรหัสคีย์ทดลอง / สั่งซื้อคีย์</a>`;
 const a=card.querySelector(".t5-btn");
 if(TRIAL_APK_URL){a.href=TRIAL_APK_URL;a.target="_blank";a.rel="noopener"}else{a.setAttribute("aria-disabled","true");a.insertAdjacentHTML("afterend",'<p class="t5-wait">ลิงก์ดาวน์โหลดกำลังจะเปิดเร็วๆ นี้</p>')}
+card.querySelector(".t5-key").onclick=()=>document.querySelector('.hub-tab[data-tab="key"]')?.click();
 free.replaceWith(card)}
 
 const news=document.querySelector("section.news");
 if(news){const groups=[
-["🎁 ของขวัญปีใหม่: ทดลองใช้ฟรีเต็มที่ ไม่ต้องกรอกคีย์",["ของขวัญปีใหม่จากทางร้าน ติดตั้ง ต่อเน็ต แล้วเปิดใช้ได้ทันที ไม่ต้องสมัครสมาชิก","รอบทดลอง 7 วันเต็มระบบ แอปแสดงเวลาที่เหลือให้เห็นตลอด","ใช้เน็ตตอนเปิดแอปเพื่อตรวจสิทธิ์"]],
+["🎁 ของขวัญปีใหม่: โหลดฟรีเต็มระบบ ขอรับคีย์ได้ที่ร้าน",["โหลดติดตั้งฟรี แล้วทักแชท Facebook / อีเมล รับรหัสคีย์เปิดใช้งานกับแอดมินได้ทันที","มีให้เลือกทั้งคีย์ทดลองใช้งาน และคีย์แท้ตลอดชีพ (1 คีย์ ต่อ 1 เครื่อง)","ใช้เน็ตเฉพาะตอนเปิดแอปเพื่อตรวจสอบสิทธิ์ ระหว่างจูนกล่องออฟไลน์ได้ไม่หลุด"]],
 ["🔧 จูนได้มากขึ้น",["ไฟล์ .xdf ในแอปเพิ่มจาก 11 เป็น 43 ชุด","รหัสรุ่นที่เพิ่ม: K04, K0F, K0G, K0WF, K12M, K1T, K1ZF, K1ZP, K20J, K26, K2TA, K33, K36F, K36S, K3MF, K58, K59K, K60F, K73, K97F, KWW, KYL, KZZJ","เปิด/ปิดโค้ด DTC และเซนเซอร์ทีละรายการ ในรุ่นที่ .xdf รองรับ","มีปุ่ม \"ย้อน\" และ \"ทำซ้ำ\" แก้พลาดก็กลับได้","ตารางลื่นขึ้น จัดหมวดหมู่แบบ TunerPro","เปิดไฟล์ .xdf ที่มีภาษาไทยได้"]],
 ["🛡️ อัดไฟล์อุ่นใจขึ้น",["ตรวจว่ากล่อง ECU กับไฟล์ตรงกันก่อนเขียน ถ้าไม่ตรงหรือยืนยันไม่ได้ ระบบจะล็อก","เช็กแรงดันไฟ เครื่องดับ และ Checksum พร้อมแสดงจุดที่ต่างก่อนเขียน","ต้องกดยืนยัน 2 จังหวะ กันกดพลาด"]],
 ["📊 ใช้งานสะดวกขึ้น",["หน้าเชื่อมต่อแบบเต็มจอ ปุ่มใหญ่ กดง่าย","เก็บประวัติการเชื่อมต่อและส่งออกได้","แสดงค่า AFR โดยประมาณจากเซนเซอร์ O2","ตัวการ์ตูนวิ่งตามค่าเซนเซอร์สด ปรับขนาดและความสว่างได้","รองรับเมาส์และคีย์บอร์ดบนแท็บเล็ต"]]];
@@ -710,6 +712,6 @@ const css=document.createElement("style");css.textContent=`.trial517{max-width:6
 .t5-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;font-style:italic;color:#fff}.t5-logo img{border-radius:12px}
 a.t5-btn{display:block;padding:16px 12px;border-radius:12px;background:linear-gradient(90deg,#e61919,#ff7b00);color:#fff;font-weight:900;font-size:clamp(1rem,4.8vw,1.35rem);text-decoration:none;transition:box-shadow .25s,transform .15s}
 a.t5-btn[href]:hover,a.t5-btn[href]:active,a.t5-btn[href]:focus-visible{box-shadow:0 0 26px #ff7b00;transform:translateY(-1px)}
-a.t5-btn[aria-disabled]{opacity:.6;cursor:default}.t5-note{font-size:.85rem;margin:10px 0 0}.t5-wait{font-size:.8rem;color:#ffd36b;margin:6px 0 0}
+a.t5-btn[aria-disabled]{opacity:.6;cursor:default}.t5-note{font-size:.85rem;margin:10px 0 0}a.t5-key{display:inline-block;margin-top:10px;padding:9px 18px;border-radius:999px;background:#08783e;border:1px solid #22d65a;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}.t5-wait{font-size:.8rem;color:#ffd36b;margin:6px 0 0}
 .news .n5{margin-top:12px;padding:10px 12px;border-left:3px solid #ff7b00;border-radius:8px;background:#ffffff0a}.news .n5 h3{margin:0 0 6px;font-size:1rem;color:#ffd36b}.news h2{font-size:1.15rem;line-height:1.4}`;
 document.head.append(css)})();
