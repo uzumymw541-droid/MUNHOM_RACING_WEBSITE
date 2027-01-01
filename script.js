@@ -691,13 +691,27 @@ const free=$("#get-free a.freebtn");
 if(free){const card=document.createElement("div");card.className="trial517";
 card.innerHTML=`<p class="t5-ribbon">🎉 ของขวัญปีใหม่ 2027 จากร้าน MUNHOM RACING มอบสิทธิ์ทดลองใช้งานเต็มระบบ!</p>
 <div class="t5-logo"><img src="assets/app-icon.png" alt="" width="64" height="64" onerror="this.remove()"><b>⚡ MUNHOM ECU TUNER PRO MAX</b></div>
-<a class="t5-btn">ดาวน์โหลดแอป MUNHOM Key Edition (v5.17.2)</a>
+<p class="t5-ver">MUNHOM Key Edition v5.18.0 (อัปเดตล่าสุด)</p>
+<a class="t5-btn">ดาวน์โหลดแอป MUNHOM Key Edition (v5.18.0)</a>
 <p class="t5-note">โหลดติดตั้งฟรี! แล้วทักแชท Facebook / อีเมล เพื่อขอรับรหัสคีย์เปิดใช้งานกับทางร้านได้ทันที (รองรับ Android 12 ขึ้นไป)</p>
 <a class="t5-key" href="#customer-hub">💬 ขอรับรหัสคีย์ทดลอง / สั่งซื้อคีย์</a>`;
 const a=card.querySelector(".t5-btn");
 if(TRIAL_APK_URL){a.href=TRIAL_APK_URL;a.target="_blank";a.rel="noopener"}else{a.setAttribute("aria-disabled","true");a.insertAdjacentHTML("afterend",'<p class="t5-wait">ลิงก์ดาวน์โหลดกำลังจะเปิดเร็วๆ นี้</p>')}
 card.querySelector(".t5-key").onclick=()=>document.querySelector('.hub-tab[data-tab="key"]')?.click();
-free.replaceWith(card)}
+free.replaceWith(card);
+const w=document.createElement("section");w.className="news518";w.id="whats-new";
+w.innerHTML=`<h2>มีอะไรใหม่ในเวอร์ชัน v5.18.0 (What's New)</h2><ul>
+<li>เพิ่มไฟล์มาตรฐานและตาราง .xdf รุ่นใหม่ครบ 48 ชุด (45 รุ่นกล่อง) รวมถึง PCX 160 ปี 2025 (K1ZT-TC1 / TF1 จอสี), Lead 125 2025 (K2TG), Click 160 (K2SF) และ Giorno+ (K3MF)</li>
+<li>ระบบ Auto-Detect กล่อง ECU อัตโนมัติ เสียบสายติดปุ๊บ เติมค่า Start (HEX) และขนาดไฟล์ให้ทันที</li>
+<li>กดดูดไฟล์เดิม (Read ECU) ได้เลยโดยไม่ต้องเปิดไฟล์ต้นแบบก่อน</li>
+<li>เพิ่มปุ่มลัดเปิด "การเชื่อมต่อ OTG" สำหรับมือถือ OPPO / Vivo / Realme (ไม่ต้องเปิดโหมดผู้พัฒนา แอปธนาคารใช้งานได้ปกติ)</li></ul>
+<p class="n518-note"><b>หมายเหตุ:</b> กล่องรุ่นใหม่รหัส 30400-... (PCX 160 K1ZT, Lead K2TG) และ Click 160 K2SF เปิดดูและจูนตารางได้ครบแล้ว ส่วนฟังก์ชัน Flash เขียนลงกล่องรุ่นใหม่กำลังอัปเดตโปรโตคอลเพิ่มเติมให้ครับ</p>`;
+card.after(w)}
+
+const head=$("header");
+if(head){const bar=document.createElement("div");bar.className="announce518";bar.setAttribute("role","note");
+bar.innerHTML=`<b>🎉 อัปเดตใหม่ล่าสุด v5.18.0!</b> รองรับรถรุ่นใหม่ 48 ชุด / 45 รุ่นกล่อง (PCX 160 ปี 2025 จอสี, Lead 125 2025, Click 160, Giorno+) พร้อมระบบ Auto-Detect กล่อง ECU อัตโนมัติ — <a href="#get-free">กดดาวน์โหลดติดตั้งทับตัวเดิมได้ทันที</a> (ไม่ต้องลบแอปเดิม คีย์เดิมใช้งานต่อได้เลย)`;
+head.after(bar)}
 
 const news=document.querySelector("section.news");
 if(news){const groups=[
@@ -707,7 +721,11 @@ if(news){const groups=[
 ["📊 ใช้งานสะดวกขึ้น",["หน้าเชื่อมต่อแบบเต็มจอ ปุ่มใหญ่ กดง่าย","เก็บประวัติการเชื่อมต่อและส่งออกได้","แสดงค่า AFR โดยประมาณจากเซนเซอร์ O2","ตัวการ์ตูนวิ่งตามค่าเซนเซอร์สด ปรับขนาดและความสว่างได้","รองรับเมาส์และคีย์บอร์ดบนแท็บเล็ต"]]];
 news.innerHTML=`<h2>มีอะไรใหม่ใน MUNHOM v5.17.2 (อัปเดตต้อนรับปีใหม่ 1 ม.ค. 2027)</h2>`+groups.map(([h,l])=>`<div class="n5"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
 
-const css=document.createElement("style");css.textContent=`.trial517{max-width:620px;margin:12px auto;padding:0 14px 14px;text-align:center;border:2px solid #ff7b00;border-radius:16px;background:linear-gradient(160deg,#1d0707,#0a0808 60%);box-shadow:0 0 24px #e6191955;overflow:hidden}
+const css=document.createElement("style");css.textContent=`.announce518{padding:10px 16px;text-align:center;font-size:.9rem;line-height:1.55;color:#fff;background:linear-gradient(90deg,#b31212,#b34700);border-bottom:2px solid #ffd36b}.announce518 b{color:#ffe9a8}.announce518 a{color:#fff;font-weight:700;text-decoration:underline}
+.t5-ver{margin:0 0 10px;font-size:.95rem;font-weight:800;color:#22d65a;text-shadow:none}
+.news518{max-width:620px;margin:12px auto;padding:14px;text-align:left;border:2px solid #22d65a;border-radius:14px;background:#0a0808e6}.news518 h2{margin:0 0 8px;font-size:1.1rem;line-height:1.4}.news518 ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.6}.news518 li{margin:6px 0}
+#get-free .news518 .n518-note{margin:10px 0 0;padding:8px 10px;border-left:3px solid #ffd36b;background:#ffffff0d;font-size:.82rem;font-weight:400;line-height:1.55;color:#eee;text-shadow:none;text-align:left}
+.trial517{max-width:620px;margin:12px auto;padding:0 14px 14px;text-align:center;border:2px solid #ff7b00;border-radius:16px;background:linear-gradient(160deg,#1d0707,#0a0808 60%);box-shadow:0 0 24px #e6191955;overflow:hidden}
 .t5-ribbon{margin:0 -14px 12px;padding:10px 12px;background:linear-gradient(90deg,#e61919,#ff7b00);color:#fff;font-weight:800;font-size:.9rem}
 .t5-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;font-style:italic;color:#fff}.t5-logo img{border-radius:12px}
 a.t5-btn{display:block;padding:16px 12px;border-radius:12px;background:linear-gradient(90deg,#e61919,#ff7b00);color:#fff;font-weight:900;font-size:clamp(1rem,4.8vw,1.35rem);text-decoration:none;transition:box-shadow .25s,transform .15s}
