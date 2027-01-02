@@ -690,8 +690,8 @@ const free=$("#get-free a.freebtn");
 if(free){const card=document.createElement("div");card.className="trial517";
 card.innerHTML=`<p class="t5-ribbon">🎉 ของขวัญปีใหม่ 2027 จากร้าน MUNHOM RACING มอบสิทธิ์ทดลองใช้งานเต็มระบบ!</p>
 <div class="t5-logo"><img src="assets/app-icon.png" alt="" width="64" height="64" onerror="this.remove()"><b>⚡ MUNHOM ECU TUNER PRO MAX</b></div>
-<p class="t5-ver">MUNHOM Key Edition v5.20.1 (อัปเดตล่าสุด)</p>
-<a class="t5-btn">ดาวน์โหลดแอป MUNHOM Key Edition (v5.20.1)</a>
+<p class="t5-ver">MUNHOM Key Edition v5.23.0 (อัปเดตล่าสุด)</p>
+<a class="t5-btn">ดาวน์โหลดแอป MUNHOM Key Edition (v5.23.0)</a>
 <p class="t5-note">โหลดติดตั้งฟรี! แล้วทักแชท Facebook / อีเมล เพื่อขอรับรหัสคีย์เปิดใช้งานกับทางร้านได้ทันที (รองรับ Android 12 ขึ้นไป)</p>
 <a class="t5-key" href="#customer-hub">💬 ขอรับรหัสคีย์ทดลอง / สั่งซื้อคีย์</a>`;
 const a=card.querySelector(".t5-btn");
@@ -713,7 +713,7 @@ card.after(w)}
 
 const head=$("header");
 if(head){const bar=document.createElement("div");bar.className="announce-bar";bar.setAttribute("role","note");
-bar.innerHTML=`<b>🎉 อัปเดตใหม่ล่าสุด v5.20.1!</b> แถบเครื่องมือจูนตารางใหม่ 4 ช่อง: ปรับค่า, ย้อนกลับ/ทำซ้ำ, สมูท/ไล่ค่า และจูน 5 ย่าน พร้อมคลังตาราง .xdf 48 ชุด / 45 รุ่นกล่อง — <a href="#get-free">กดดาวน์โหลดติดตั้งทับตัวเดิมได้ทันที</a> (ไม่ต้องลบแอปเดิม คีย์เดิมใช้งานต่อได้เลย)`;
+bar.innerHTML=`<b>🎉 อัปเดตใหม่ล่าสุด v5.23.0!</b> แก้ไขจุดแสดงผลตารางจูนครบ 49 รุ่นกล่อง, เพิ่มระบบเลือกจับคู่ไฟล์ .xdf ด้วยตัวเอง (Manual Match), อัปเกรดหน้า AFR / Lambda / สวิตช์เปิด-ปิด O2 และระบบแปลงรหัสกล่อง ECU อัตโนมัติ — <a href="#get-free">กดดาวน์โหลดติดตั้งทับตัวเดิมได้ทันที</a> (คีย์เดิมใช้งานต่อได้เลย)`;
 head.after(bar)}
 
 const news=document.querySelector("section.news");
