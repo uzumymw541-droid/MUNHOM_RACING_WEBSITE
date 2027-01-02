@@ -699,11 +699,16 @@ if(TRIAL_APK_URL){a.href=TRIAL_APK_URL;a.target="_blank";a.rel="noopener"}else{a
 card.querySelector(".t5-key").onclick=()=>document.querySelector('.hub-tab[data-tab="key"]')?.click();
 free.replaceWith(card);
 const w=document.createElement("section");w.className="whats-new";w.id="whats-new";
-w.innerHTML=`<h2>มีอะไรใหม่ในเวอร์ชัน v5.20.1 (What's New)</h2><p>แถบเครื่องมือจูนตารางใหม่ 4 ช่อง</p><ul>
+w.innerHTML=`<h2>มีอะไรใหม่ในเวอร์ชัน v5.23.0 (What's New)</h2><ul>
+<li>แก้ไขจุดแสดงผลตารางจูนครบ 49 รุ่นกล่อง</li>
+<li>เพิ่มระบบเลือกจับคู่ไฟล์ .xdf ด้วยตัวเอง (Manual Match)</li>
+<li>อัปเกรดหน้า AFR / Lambda / สวิตช์เปิด-ปิด O2</li>
+<li>ระบบแปลงรหัสกล่อง ECU อัตโนมัติ</li></ul>
+<details><summary>อัปเดตก่อนหน้า v5.20.1</summary><p>แถบเครื่องมือจูนตารางใหม่ 4 ช่อง</p><ul>
 <li><b>ปรับค่า:</b> เพิ่ม/ลดทีละขั้น เลือกเป็น % หรือตัวเลขตรง และพิมพ์ค่าเองได้</li>
 <li><b>ประวัติ:</b> ปุ่มย้อนกลับ / ทำซ้ำ</li>
 <li><b>เกลี่ยช่องที่เลือก:</b> สมูท และไล่ค่าแนวตั้ง แนวนอน หรือ 2 มิติ</li>
-<li><b>แบ่งย่าน:</b> จูน 5 ย่านตามรอบเครื่องและคันเร่ง ปรับช่วงเองได้</li></ul>
+<li><b>แบ่งย่าน:</b> จูน 5 ย่านตามรอบเครื่องและคันเร่ง ปรับช่วงเองได้</li></ul></details>
 <details><summary>อัปเดตก่อนหน้า v5.19.0</summary><ul>
 <li>เปิดดูและปรับจูนตาราง .xdf รุ่นใหม่ครบ 48 ชุด (45 รุ่นกล่อง) รวมถึง PCX 160 ปี 2025 (K1ZT-TC1 / TF1 จอสี), Lead 125 2025 (K2TG), Click 160 (K2SF) และ Giorno+ (K3MF)</li>
 <li>ระบบ Auto-Detect กล่อง ECU อัตโนมัติ เสียบสายติดปุ๊บ ตรวจจับรหัสกล่องและเติมค่าให้อัตโนมัติทันที พร้อมหน้าจอเชื่อมต่อแบบใหม่สะอาดตาไร้ข้อความแดงกวนสายตา</li>
